@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko" class="still"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Helio, 해왕성까지 빛으로 4시간 11분</title><meta name="description" content="태양을 떠난 빛이 여덟 행성을 지나 해왕성에 닿기까지 4시간 11분. 그 길을 따라 태양계를 지납니다.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23000' d='M0 0h16v16H0z'/%3E%3Ccircle cx='8' cy='8' r='4.5' fill='%23ffc46b'/%3E%3C/svg%3E">
+<script>if(!/[?&]still/.test(location.search)&&window.WebGL2RenderingContext)document.documentElement.className=''</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@200;300&family=IBM+Plex+Sans+KR:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.js"}}</script><link rel="modulepreload" href="../../vendor/three.module.js"><link rel="modulepreload" href="../../vendor/three.core.js"></head>
+<body>
+<a class="skip" href="#light">빛 도착 시각표로 건너뛰기</a>
+<header><a class="mark" href="./" aria-label="Helio 처음으로">Helio</a>
+<label class="sw"><input type="checkbox" role="switch" id="real"><i aria-hidden="true"></i>실제 거리 비율</label>
+<a class="back" data-gallery href="../../">14개 스타일</a></header>
+<canvas id="space" role="img" aria-label="태양을 가까이에서 바라본 모습"></canvas>
+<main>
+<div id="track">
+<article class="stop s0 on"><h1 class="name">해왕성까지<br>빛으로 4시간 11분</h1><img src="img/sun.webp" width="1200" height="1200" alt="끓어오르는 태양 표면" loading="lazy"><div class="fact"><p>태양을 떠난 빛을 따라 여덟&nbsp;행성을 차례로&nbsp;지납니다.</p><button type="button" class="solid" data-go="1">수성으로 출발</button><button type="button" class="turn">태양 돌려 보기</button><p class="hint">스크롤하거나 <kbd>←</kbd> <kbd>→</kbd> 키로 이동합니다</p></div></article>
+<article class="stop s1"><h2 class="name">수성</h2><img src="img/mercury.webp" width="1200" height="1200" alt="운석 구덩이로 뒤덮인 수성" loading="lazy"><div class="fact"><p>해가 뜨고 다시 뜰 때까지 176일. 한&nbsp;해는 88일이라 하루가 두&nbsp;해만큼&nbsp;깁니다.</p><button type="button" class="turn">수성 돌려 보기</button></div></article>
+<article class="stop s2"><h2 class="name">금성</h2><img src="img/venus.webp" width="1200" height="1200" alt="노란 구름에 덮인 금성" loading="lazy"><div class="fact"><p>이산화탄소 대기가 열을 가둡니다. 평균 464°C로, 태양에 더 가까운 수성보다&nbsp;뜨겁습니다.</p><button type="button" class="turn">금성 돌려 보기</button></div></article>
+<article class="stop s3"><h2 class="name">지구</h2><img src="img/earth.webp" width="1200" height="1200" alt="낮과 밤이 나뉜 지구와 어두운 면의 도시 불빛" loading="lazy"><div class="fact"><p>지금 창으로 드는 햇빛은 8분&nbsp;19초 전에 태양을&nbsp;떠났습니다.</p><button type="button" class="turn">지구 돌려 보기</button></div></article>
+<article class="stop s4"><h2 class="name">화성</h2><img src="img/mars.webp" width="1200" height="1200" alt="협곡과 화산이 보이는 붉은 화성" loading="lazy"><div class="fact"><p>올림푸스산은 높이가 약&nbsp;22km로, 에베레스트산의 두&nbsp;배가&nbsp;넘습니다.</p><button type="button" class="turn">화성 돌려 보기</button></div></article>
+<article class="stop s5"><h2 class="name">목성</h2><img src="img/jupiter.webp" width="1200" height="1200" alt="띠무늬와 대적점이 있는 목성" loading="lazy"><div class="fact"><p>지름은 지구의 열한&nbsp;배지만 스스로 한&nbsp;바퀴 도는&nbsp;데 열&nbsp;시간이 안&nbsp;걸립니다.</p><button type="button" class="turn">목성 돌려 보기</button></div></article>
+<article class="stop s6"><h2 class="name"><span>토</span><span>성</span></h2><img src="img/saturn.webp" width="1200" height="1200" alt="고리가 있는 토성" loading="lazy"><div class="fact"><p>평균 밀도가 물보다 낮은 유일한 행성입니다. 물 1에 토성은&nbsp;0.69입니다.</p><button type="button" class="turn">토성 돌려 보기</button></div></article>
+<article class="stop s7"><h2 class="name">천왕성</h2><img src="img/uranus.webp" width="1200" height="1200" alt="옆으로 누운 청록빛 천왕성" loading="lazy"><div class="fact"><p>자전축이 98° 기울어 옆으로 누워 있습니다. 극지방에는 42년&nbsp;동안 낮이 이어진 뒤 42년&nbsp;동안 밤이&nbsp;옵니다.</p><button type="button" class="turn">천왕성 돌려 보기</button></div></article>
+<article class="stop s8"><h2 class="name">해왕성</h2><img src="img/neptune.webp" width="1200" height="1200" alt="흰 구름이 흐르는 푸른 해왕성" loading="lazy"><div class="fact"><p>1846년에 발견된 뒤 처음으로 태양을 한&nbsp;바퀴 다 돈 해가&nbsp;2011년입니다.</p><button type="button" class="turn">해왕성 돌려 보기</button></div></article>
+</div>
+<div id="gap"><p id="gapname"></p><p id="gapkm"></p><p id="gapn"></p></div>
+<div id="count"><p>햇빛이 여기까지 오는 데</p><p id="time">0초</p><p id="km">0km</p></div>
+<div id="ruler"><svg id="fan" aria-hidden="true"></svg><nav id="stops" aria-label="행성 고르기"></nav></div>
+<div class="step"><button type="button" id="prev" aria-label="이전 행성으로">←</button><button type="button" id="next" aria-label="다음 행성으로">→</button></div>
+<section id="panel" aria-label="행성 돌려 보기" hidden><div class="who"><strong id="pname"></strong><span id="face"></span></div><dl><div><dt>지름</dt><dd id="pdia"></dd></div><div><dt>하루</dt><dd id="pday"></dd></div><div><dt>한 해</dt><dd id="pyear"></dd></div></dl>
+<div class="pad"><button type="button" data-turn="-.3,0" aria-label="왼쪽으로 돌리기">←</button><button type="button" data-turn=".3,0" aria-label="오른쪽으로 돌리기">→</button><button type="button" data-turn="0,-.3" aria-label="위로 돌리기">↑</button><button type="button" data-turn="0,.3" aria-label="아래로 돌리기">↓</button><button type="button" id="out" aria-label="멀리 보기">−</button><button type="button" id="in" aria-label="가까이 보기">+</button><button type="button" id="close">닫기</button></div></section>
+<section id="light" tabindex="-1" aria-labelledby="lh"><div class="now"><h2 id="lh">이 페이지를 처음 연 순간<br>태양을 떠난 빛</h2><p class="far"><span>태양에서</span><strong id="far"></strong></p><p id="since"></p><button type="button" id="resend" class="solid">지금 새 빛 보내기</button><p id="sent" role="status"></p></div>
+<table><caption class="vh">빛이 행성에 닿는 시각</caption><thead><tr><th scope="col">행성</th><th scope="col">닿는 시각</th><th scope="col">남은 시간</th></tr></thead><tbody id="arrive"></tbody></table></section>
+</main>
+<footer><p>평균 거리와 행성 수치는 NASA 행성 자료표를, 대륙 윤곽은 Natural Earth 자료를 따랐습니다. 행성 크기는 알아보기 쉽게 실제 비율보다 키웠습니다.</p><p>Helio는 가상의 브랜드입니다.</p></footer>
+<p id="say" class="vh" role="status"></p>
+<script type="module" src="main.js"></script></body></html>

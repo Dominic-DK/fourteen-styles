@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>몽글, 동물 친구와 하는 수 놀이</title><meta name="description" content="과일을 세어 그릇에 담고, 점토를 붙여 수를 만들고, 징검다리를 차례로 밟고, 같은 수 짝을 찾는 네 가지 수 놀이.">
+<link rel="icon" href="img/star.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gowun+Dodum&display=swap">
+<link rel="preload" as="image" href="img/bear.webp"><link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip" href="#main">놀이로 건너뛰기</a>
+<header class="bar"><h1><a href="#count" aria-label="몽글 수 놀이, 처음으로"><img src="img/mong.webp" width="60" height="60" alt=""><img src="img/geul.webp" width="60" height="60" alt=""></a></h1>
+<button id="menu" type="button" aria-expanded="false" aria-controls="games" aria-label="놀이 고르기">놀이</button>
+<nav id="games" aria-label="놀이 고르기"><a href="#count">세기</a><a href="#gather">모으기</a><a href="#order">차례로</a><a href="#pair">짝 찾기</a></nav>
+<a class="stars" href="#stars" aria-label="모은 별 보기"><img src="img/star.webp" width="36" height="36" alt=""><b id="total">0</b></a>
+<button id="snd" type="button" aria-pressed="true" aria-label="소리"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L13 19V5L7.6 9.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="on" d="M16.5 9a4.2 4.2 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="off" d="m17 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+<a class="back" data-gallery href="../../">14개 스타일</a></header>
+
+<main id="main">
+<section id="count" class="scene" data-tone="mint" aria-labelledby="ask">
+<div class="ground" aria-hidden="true"></div>
+<div class="talk" style="--n:4"><h2 id="ask"><span>사과</span> <span>세 개만</span> <span>줄래?</span></h2><p class="say" role="status">과일을 눌러도 되고 끌어다 그릇에 담아도 돼.</p><a class="next" href="#gather" hidden>다음 놀이로</a></div>
+<button class="animal" type="button" data-soft aria-label="곰 콕 누르기"><img src="img/bear.webp" width="680" height="844" alt="" fetchpriority="high"></button>
+<div class="numeral" data-soft role="img" aria-label="그릇에 0개"><img src="img/n0.webp" width="560" height="640" alt=""></div>
+<img class="bowl" src="img/bowl.webp" width="1000" height="640" alt=""><img class="bowl front" src="img/bowl-front.webp" width="1000" height="640" alt="">
+<div class="fruits" role="group" aria-label="과일"></div>
+<button class="clay coral done" type="button" data-soft>다 줬어</button>
+</section>
+
+<section id="gather" class="scene" aria-labelledby="gt">
+<div class="whale" ><div class="goal" data-soft role="img" aria-label="만들 수 5"></div><button class="animal" type="button" data-soft aria-label="고래 콕 누르기"><img src="img/whale.webp" width="691" height="578" alt="" decoding="async"></button></div>
+<div class="ground" aria-hidden="true"></div>
+<canvas aria-hidden="true"></canvas>
+<div class="talk"><h2 id="gt"><span>점토를 붙여</span> <span><i id="goalword">다섯</i> 만들기</span></h2><p class="say" role="status">덩이를 끌어다 다른 덩이에 붙여 봐.</p><a class="next" href="#order" hidden>다음 놀이로</a></div>
+<div class="lumps" role="group" aria-label="점토 덩이"></div>
+<button class="clay white done" type="button" data-soft>다시 떼기</button>
+</section>
+
+<section id="order" class="scene" aria-labelledby="ot">
+<div class="ground" aria-hidden="true"></div>
+<div class="talk"><h2 id="ot"><span>하나부터</span> <span>아홉까지 콩콩</span></h2><p class="say" role="status">병아리가 밟을 숫자를 차례로 눌러 줘.</p><a class="next" href="#pair" hidden>다음 놀이로</a></div>
+<div class="steps" role="group" aria-label="숫자 징검다리"></div>
+<div class="chick" aria-hidden="true"><img src="img/chick.webp" width="509" height="676" alt="" decoding="async"></div>
+<button class="clay white done" type="button" data-soft hidden>거꾸로 콩콩</button>
+</section>
+
+<section id="pair" class="scene" aria-labelledby="pt">
+<div class="ground" aria-hidden="true"></div>
+<div class="talk"><h2 id="pt"><span>수가 같은</span> <span>짝을 찾아 줘</span></h2><p class="say" role="status">짝을 찾을 때마다 달팽이가 딸기에 가까워져.</p><a class="next" href="#stars" hidden>모은 별 보기</a></div>
+<div class="tiles" role="group" aria-label="점토 카드"></div>
+<img class="treat" src="img/strawberry.webp" width="360" height="360" alt="" decoding="async">
+<div class="snail" aria-hidden="true"><img src="img/snail.webp" width="610" height="584" alt="" decoding="async"></div>
+<button class="clay white done" type="button" data-soft hidden>새로 섞기</button>
+</section>
+
+<section id="stars" class="scene" aria-labelledby="st">
+<div class="ground" aria-hidden="true"></div>
+<div class="talk"><h2 id="st"><span>차곡차곡</span> <span>모은 별</span></h2><p class="say" id="starsay" role="status"></p></div>
+<ul class="lineup">
+<li data-g="pair"><div class="tower"></div><a href="#pair"><img src="img/snail.webp" width="610" height="584" alt="" decoding="async"><span>짝 찾기 <b>0</b></span></a></li>
+<li data-g="order"><div class="tower"></div><a href="#order"><img src="img/chick.webp" width="509" height="676" alt="" decoding="async"><span>차례로 <b>0</b></span></a></li>
+<li data-g="gather"><div class="tower"></div><a href="#gather"><img src="img/whale.webp" width="691" height="578" alt="" decoding="async"><span>모으기 <b>0</b></span></a></li>
+<li data-g="count"><div class="tower"></div><a href="#count"><img src="img/bear.webp" width="680" height="844" alt="" decoding="async"><span>세기 <b>0</b></span></a></li></ul>
+</section>
+
+<section id="grown" aria-labelledby="gu">
+<div class="note"><h2 id="gu">보호자께</h2>
+<p>세 살에서 여섯 살 아이가 한 판에 1분쯤 놀도록 만들었습니다. 시간 제한이 없고, 틀려도 점수가 깎이지 않습니다.</p>
+<p>아이가 과일을 옮길 때 옆에서 소리 내어 함께 세어 주세요. 마지막에 부른 수가 전체 개수라는 것을 자연스럽게 익힙니다.</p></div>
+<div class="set"><fieldset><legend>세기와 모으기에 나올 수</legend><label><input type="radio" name="range" value="5"><span>5까지</span></label><label><input type="radio" name="range" value="9" checked><span>9까지</span></label></fieldset>
+<div class="wipe"><p id="wipesay" role="status">모은 별은 지금 쓰는 브라우저에만 저장됩니다.</p><button id="wipe" class="clay blue" type="button" data-soft>별 비우기</button></div></div>
+<div class="sign"><button type="button" data-soft aria-label="몽 글자 누르기"><img src="img/mong.webp" width="760" height="760" alt="" decoding="async"></button><button type="button" class="rab" data-soft aria-label="토끼 콕 누르기"><img src="img/rabbit.webp" width="596" height="826" alt="" decoding="async"></button><button type="button" data-soft aria-label="글 글자 누르기"><img src="img/geul.webp" width="760" height="760" alt="" decoding="async"></button></div>
+<footer><p>몽글은 가상의 브랜드입니다. 광고와 결제가 없습니다.</p><a href="../../">14개 스타일 모두 보기</a></footer>
+</section>
+</main>
+<script type="module" src="main.js"></script></body></html>

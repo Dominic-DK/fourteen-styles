@@ -1,0 +1,76 @@
+:root{--ink:#071d31;--sub:#143049;--line:rgb(7 29 49/.24);--soft:rgb(255 255 255/.34);--on:#0a2740;--onink:#fff;--rain:#0a5a9c;--m:24px;--num:"Sora","Gothic A1",sans-serif;--s1:#3f86c4;--s2:#cfe2ee}
+.dark{--ink:#fff;--sub:#e8f0f8;--line:rgb(255 255 255/.28);--soft:rgb(255 255 255/.11);--on:#fff;--onink:#0a2036;--rain:#9fd4ff}
+*{box-sizing:border-box;margin:0}html{background:var(--s2) linear-gradient(var(--s1),var(--s2)) no-repeat 0 0/100% 100lvh;scroll-behavior:smooth}html.nogl{background-attachment:fixed}
+body{font:500 1rem/1.5 "Gothic A1",sans-serif;color:var(--ink);word-break:keep-all;transition:color .45s;-webkit-font-smoothing:antialiased;overflow-x:clip}
+fieldset{border:0;padding:0;min-width:0}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:var(--soft);border-radius:99px;min-height:44px;padding:0 20px;font-weight:700;transition:background-color .2s,color .2s,transform .2s}
+button:hover{background:var(--on);color:var(--onink)}button:active{transform:scale(.96)}
+h1,h2,b,strong{font-weight:700}h2{font-size:1rem}a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:fixed;left:12px;top:-6rem;background:#071d31;color:#fff;padding:12px 18px;border-radius:99px;z-index:20}.skip:focus{top:12px}
+#sky{position:fixed;inset:0;width:100%;height:100lvh;z-index:-1;display:block}
+/* 글자는 유리판마다 따로 얹는다. 한 장으로 두면 화면 전체 넓이의 투명한 층을 매번 겹치게 된다 */
+[data-g]{position:relative;will-change:transform}
+.nogl [data-g]{background:rgb(236 244 250/.72);backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 1px 0 #fff9,inset 0 0 0 1px #fff5,0 20px 50px #0a203633;border-radius:34px}.nogl.dark [data-g]{background:rgb(12 26 42/.74)}.nogl #sky{display:none}.nogl .wind,.nogl .uv,.nogl .knob{border-radius:999px}
+.top{margin:16px var(--m) 0;height:58px;display:grid;grid-template-columns:1fr auto 1fr auto;align-items:center;padding:0 10px 0 26px;gap:14px}
+.mark{font:600 1.25rem var(--num);letter-spacing:-.04em;text-decoration:none}
+#cities,.unit,.what{display:flex;gap:2px}
+.top label span,.what span{display:grid;place-items:center;min-height:44px;padding:0 16px;border-radius:99px;cursor:pointer;transition:background-color .2s,color .2s;white-space:nowrap}
+.top input,.what input{position:absolute;opacity:0}label:hover span{background:var(--soft)}input:checked+span{background:var(--on)!important;color:var(--onink);font-weight:700}input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.unit{justify-self:end}.unit label span{padding:0 13px;min-width:44px}.back{padding:10px 16px;text-decoration:none;white-space:nowrap}.back:hover{text-decoration:underline;text-underline-offset:.25em}
+@media(min-width:960px){.back{padding-left:22px;background:linear-gradient(var(--line),var(--line)) no-repeat 3px 50%/1px 18px}}
+.now{--day:240px;position:relative;height:calc(100svh - 74px);min-height:680px;margin-inline:var(--m)}
+#digits{pointer-events:none;position:absolute;left:2%;right:15%;top:12px;bottom:calc(var(--dh) + 36px);--dh:calc(var(--day) - 4px)}
+.sum{position:absolute;left:0;bottom:calc(var(--day) + 44px);width:336px;padding:26px 30px 28px}
+#cond,#feel,#wv,#uvv,#kt,#sunline,#days .n{font-variant-numeric:tabular-nums}
+h1{font-size:2.5rem;line-height:1.1;letter-spacing:-.045em}#cond{font-size:1.25rem;font-weight:700;margin-top:8px}#feel{color:var(--sub);font-size:.9375rem;margin-top:3px}#tip{margin-top:10px;padding-top:11px;border-top:1px solid var(--line);text-wrap:pretty}
+.wind{position:absolute;right:128px;bottom:calc(var(--day) + 44px);width:252px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.wind canvas,.wind svg{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}.wind canvas{opacity:.5;-webkit-mask:radial-gradient(circle,#0003 38%,#000 62%,#0000 70%);mask:radial-gradient(circle,#0003 38%,#000 62%,#0000 70%)}.wind>:is(h2,p,button){position:relative}
+#needle{transform-origin:130px 130px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}#rose text{font:700 14px "Gothic A1";fill:currentColor;text-anchor:middle;dominant-baseline:central}
+#wv{font:600 3rem/1.05 var(--num);letter-spacing:-.05em}#wd{color:var(--sub);line-height:1.3}#wu{padding:0 14px;margin-top:2px}
+.uv{position:absolute;right:0;top:20px;bottom:calc(var(--day) + 44px);width:104px;display:flex;flex-direction:column;align-items:center;padding:34px 0 30px;text-align:center}
+.uv .fill{position:absolute;inset:auto 13px 13px;height:calc(var(--p)*(100% - 26px));border-radius:39px;min-height:0;background:linear-gradient(#ff9d2e,#ffd84d);transition:height .5s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 2px 3px #fffb,inset -8px 0 14px #ff7a1a55,0 0 30px #ffbf3a66}
+.uvx{display:contents}.uvx>*{position:relative}#uvv{font:600 2.4rem/1.2 var(--num);letter-spacing:-.05em}#uvt{color:var(--sub);line-height:1.3}
+.day{position:absolute;inset:auto 0 22px;height:var(--day);padding:16px 26px 14px}
+.bar{display:flex;align-items:center;gap:18px;height:44px}.bar h2{font-size:1.125rem}#sunline{color:var(--sub);font-size:.9375rem;margin-right:auto}.acts{display:flex;gap:8px}#play{display:flex;gap:9px;align-items:center}#play svg{width:15px;fill:currentColor}.p2,[aria-pressed=true] .p1{display:none}[aria-pressed=true] .p2{display:block}
+.chart{position:relative;height:calc(100% - 50px);margin-top:6px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.chart:active{cursor:grabbing}
+#plot rect{opacity:.6}#plot{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#plot text{font:500 14px "Gothic A1";fill:var(--sub);text-anchor:middle}#plot .t{font:600 15px var(--num);fill:var(--ink)}
+#time{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}.chart:has(#time:focus-visible) .knob{outline:3px solid var(--ink);outline-offset:3px;border-radius:99px}
+.knob{position:absolute;top:-8px;bottom:-10px;left:0;width:76px;margin-left:-38px;text-align:center;pointer-events:none}.knob b{position:absolute;inset:auto 0 19px;font:600 14px var(--num);letter-spacing:-.03em}
+.knob i{position:absolute;left:50%;top:8px;width:16px;height:16px;margin:-8px;border-radius:50%;background:currentColor}
+.week{margin:11vh var(--m) 0;display:grid;grid-template-columns:304px 1fr;gap:20px 36px;align-items:start}
+.wh{padding:28px 30px 32px}.wh h2,.plan h2{font-size:2.25rem;letter-spacing:-.045em;line-height:1.1}.wh p{margin-top:12px;text-wrap:pretty}
+#days{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;height:540px}
+#days button{position:relative;height:330px;min-width:0;padding:24px 4px 26px;background:none;border-radius:99px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:500;color:var(--ink);transform:translateY(var(--y))}
+#days button::before{content:"";position:absolute;inset:9px;border-radius:99px;border:2px solid transparent;transition:.2s}#days button:hover::before{background:var(--soft)}#days button[aria-pressed=true]::before{border-color:var(--ink)}
+#days button>*{position:relative}#days svg{width:44px;height:44px;margin:4px 0}#days .track{background:rgb(7 29 49/.09);border-radius:9px}.dark #days .track{background:rgb(255 255 255/.14)}#days .r{flex:1;width:10px;border-radius:9px;margin:6px 0;background:linear-gradient(#ff8a3c,#ffd25a 45%,#4fa8ee)}#days .n{font:600 1.375rem/1.2 var(--num);letter-spacing:-.04em}#days em{font-style:normal;color:var(--sub);font-size:.9375rem}
+.plan{margin:11vh auto 0;width:min(1120px,100% - 2*var(--m));padding:48px 56px 46px;display:grid;grid-template-columns:1fr auto;gap:22px 32px;align-items:center}
+.what{justify-self:end;flex-wrap:wrap}.ans{grid-column:1/-1}#best{font-size:clamp(2rem,4.8vw,4.5rem);font-weight:700;letter-spacing:-.055em;line-height:1.1;text-wrap:balance}#why{font-size:1.125rem;margin-top:10px;color:var(--sub);text-wrap:pretty}
+.hours{grid-column:1/-1;display:grid;grid-template-columns:repeat(24,1fr);gap:9px;align-items:end;height:156px}.hours span{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:.875rem;color:var(--sub)}.hours i{display:block;border-radius:12px;margin-bottom:12px;transition:height .5s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 1px 0 #fff8,inset 0 0 0 1px #fff3}.hours .on i{outline:3px solid var(--ink);outline-offset:2px}.hours .on{color:var(--ink);font-weight:700}.hours u{text-decoration:none;height:1.3em}
+#see{justify-self:start;background:var(--on);color:var(--onink);min-height:52px;padding:0 28px}#see:hover{transform:translateY(-2px)}
+footer{margin:10vh var(--m) 28px;padding:22px 30px;display:flex;gap:28px;align-items:center}footer strong{font:600 1.25rem var(--num);letter-spacing:-.04em}footer p{flex:1;font-size:.9375rem;color:var(--sub);text-wrap:pretty}footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:700;text-underline-offset:.25em;white-space:nowrap}
+@media(max-width:1180px) and (min-width:761px){.top label span{padding:0 10px}.wind{right:118px}.week{grid-template-columns:1fr;min-height:0}
+/* 카드가 좌우를 채우는 폭: 숫자를 요약 카드 위 빈 띠에 맞춘다. 위아래 -30px 은 숫자 그림의 투명한 여백 */
+#digits{left:0;right:104px;top:-30px;bottom:calc(var(--day) + 222px)}}
+@media(min-width:761px) and (max-width:860px){.top{grid-template-columns:auto auto 1fr auto;padding-left:20px;gap:8px}.top label span{padding:0 7px}.unit label span{padding:0 9px}.back{padding:10px 12px}}
+@media(min-width:1181px) and (max-width:1439px){#digits{left:17%;right:13%}}
+@media(max-width:760px){:root{--m:12px}
+.top{margin-top:8px;height:104px;grid-template-columns:1fr auto auto;grid-template-rows:48px 44px;padding:4px 8px 8px 18px;gap:0 4px;align-content:start}.cities{grid-row:2;grid-column:1/-1;margin-left:-10px}#cities{justify-content:space-between;gap:0}.top label span{padding:0 9px;font-size:.9375rem;letter-spacing:-.03em}.back{padding:11px 8px;font-size:.9375rem}
+.now{height:auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}#digits{position:relative;inset:auto;grid-column:1/-1;height:max(190px,calc(100svh - 576px))}
+.sum,.wind,.uv,.day{position:relative;inset:auto;width:auto}.sum{grid-column:1/-1;padding:20px 24px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline}h1{font-size:2rem}#cond{margin:0;font-size:1.125rem}#feel,#tip{grid-column:1/-1}#tip{margin-top:8px;padding-top:8px}
+.day{grid-column:1/-1;height:250px;padding:14px 16px 12px}.bar{display:grid;grid-template-columns:1fr auto;height:48px;gap:0 8px}.bar h2{font-size:1.0625rem;letter-spacing:-.03em;line-height:1.3}#sunline{grid-row:2;font-size:.875rem;margin:0;letter-spacing:-.02em;line-height:1.3}.acts{grid-row:1/3;grid-column:2;gap:6px}.acts button{padding:0 14px}#play{width:46px;padding:0;justify-content:center}#play span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.chart{height:calc(100% - 54px)}.wind,.uv{order:2}#plot text{font-size:13px}#plot .t{font-size:14px}.knob{width:62px;margin-left:-31px}.knob b{font-size:13px}
+.wind{width:100%;max-width:none}#wv{font-size:2.125rem}#rose text{font-size:20px}#wu{background:none;color:inherit;min-width:44px;margin:-10px 0 -8px}#wd{font-size:.9375rem}.wind h2{display:none}
+.uv{height:auto;padding:0;justify-content:center}.uv .fill{inset:12px;height:auto;border-radius:50%;box-shadow:none;background:linear-gradient(0deg,#ffd84d,#ffb03a calc(var(--p)*100%),transparent 0)}
+/* 글자가 액체 높이에서 두 색으로 갈린다: 잠긴 쪽은 짙게, 위쪽은 테마 색. .fill 과 같은 상자, 같은 경계 */
+.uvx{position:absolute;inset:12px;display:flex;flex-direction:column;align-items:center;justify-content:center}.uvx>*{position:static}.dark .uvx{background:linear-gradient(0deg,#071d31 calc(var(--p)*100%),#fff 0);-webkit-background-clip:text;background-clip:text}.dark .uvx>*{-webkit-text-fill-color:transparent}
+.week{margin-top:56px;grid-template-columns:1fr;gap:12px;min-height:0}#days{height:auto;grid-template-columns:1fr;gap:8px}#days button{height:62px;flex-direction:row;padding:0 22px;gap:10px;transform:none}#days button::before{inset:6px}#days .d{width:66px;text-align:left;line-height:1.2;white-space:nowrap}#days svg{width:34px;height:34px;margin:0}#days .n{font-size:1.0625rem;width:44px;text-align:center}#days .track{flex:1;height:10px}#days .r{position:absolute;height:10px;width:auto;left:var(--l);right:var(--rr);margin:0;background:linear-gradient(90deg,#4fa8ee,#ffd25a 60%,#ff8a3c)}#days .lo{order:1}#days .track{order:2}#days .hi{order:3}
+.plan{margin-top:56px;padding:32px 22px 28px;grid-template-columns:1fr;gap:20px}.what{justify-self:start;margin-left:0}.what span{padding:0 13px}.hours{gap:4px;height:146px}.hours .on i{outline-width:2px;outline-offset:0}.hours i{border-radius:7px}.hours u{font-size:13px;white-space:nowrap;margin-inline:-8px}#see{width:100%}
+footer{margin-top:48px;padding:22px 24px;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:12px}}
+@media(min-width:761px){#days .d{display:flex;flex-direction:column;align-items:center;line-height:1.25;margin-bottom:2px}#days .hi{order:0}#days .track{order:1;flex:1;width:10px;margin:6px 0}#days .r{position:absolute;inset:var(--rr) 0 var(--l);margin:0}#days .lo{order:2}}
+@media(max-height:820px) and (min-width:761px){.now{--day:204px;min-height:600px}.day{padding-bottom:10px}.uv{padding-top:26px}}
+@media(max-width:385px){.cities label span{padding:0 6px;font-size:.875rem}.bar h2{font-size:.9375rem;letter-spacing:-.05em}#sunline{letter-spacing:-.04em}#nowb{padding:0 10px}}
+@media(max-width:345px){.top{padding:4px 6px 8px 14px;gap:0 2px}.mark{font-size:1.0625rem}.back{padding-inline:4px;letter-spacing:-.05em}.unit{gap:0}.cities{margin-left:-8px}.cities label span{padding:0 4px;letter-spacing:-.05em}
+.day{height:270px}.bar{height:68px;grid-template-rows:44px 20px;gap:4px}.bar h2,#sunline{white-space:nowrap}#sunline{grid-column:1/-1}.acts{grid-row:1;gap:4px}#play{width:44px}#nowb{padding:0 6px;font-size:.9375rem;letter-spacing:-.05em;white-space:nowrap}.chart{height:calc(100% - 74px)}#days .d{width:56px;white-space:normal}.what span{padding:0 10px}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.nogl #digits{display:grid;place-items:center;font:600 min(24vw,300px)/1 var(--num);letter-spacing:-.07em;color:#fff}@media(min-width:761px) and (max-width:1180px){.nogl #digits{font-size:18vw}}
+.nogl .knob{background:#fff3!important;backdrop-filter:none;box-shadow:inset 0 0 0 2px currentColor}

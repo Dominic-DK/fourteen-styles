@@ -1,0 +1,21 @@
+export default async({page,vp,expect})=>{
+ const time=()=>page.textContent('#time'),now=()=>page.locator('#stops [aria-current]').textContent();
+ const at=async n=>{await page.waitForFunction(n=>document.querySelector('#stops [aria-current]')?.textContent===n,n);await page.waitForTimeout(700)};
+ await page.waitForFunction(()=>document.documentElement.dataset.ready==='1',null,{timeout:20000});
+ expect(await time()==='0초','태양에서 0초부터 센다');
+ await page.click('[data-go="1"]');await at('수성');await page.waitForFunction(()=>document.querySelector('#time').textContent==='3분 13초');expect((await page.textContent('#km')).includes('5,791만'),'출발하면 수성에 닿고 빛이 온 시간과 거리가 바뀐다');
+ await page.keyboard.press('ArrowRight');await at('금성');expect(await now()==='금성','오른쪽 화살표로 다음 행성');
+ await page.locator('#stops button',{hasText:'목성'}).click();await page.waitForFunction(()=>document.querySelector('#time').textContent==='43분 17초');
+ expect(await page.locator('.s5 .fact').isVisible()&&!await page.locator('.s2 .fact').isVisible(),'자에서 목성을 고르면 목성 글만 보인다');
+ await page.locator('.s5 .turn').click();await page.waitForTimeout(900);const f0=await page.textContent('#face');
+ await page.mouse.move(vp==='mobile'?120:600,300);await page.mouse.down();await page.mouse.move(vp==='mobile'?260:800,310,{steps:6});await page.mouse.up();await page.waitForTimeout(300);const f1=await page.textContent('#face');
+ expect(f0!==f1,`끌면 목성이 돈다: ${f0} → ${f1}`);await page.waitForTimeout(900);const f2=await page.textContent('#face');await page.keyboard.press('ArrowLeft');await page.waitForTimeout(200);expect(await page.textContent('#face')!==f2,'화살표 키로도 돈다');
+ await page.keyboard.press('Escape');expect(!await page.locator('#panel').isVisible(),'Esc로 돌려 보기를 닫는다');
+ const h0=await page.evaluate(()=>document.documentElement.scrollHeight);await page.click('.sw');await page.waitForTimeout(1800);const h1=await page.evaluate(()=>document.documentElement.scrollHeight);
+ expect(h1>h0*3.5&&await now()==='목성',`실제 거리로 바꾸면 길이 늘고 자리는 목성 그대로: ${h0} → ${h1}`);
+ await page.evaluate(()=>scrollBy(0,innerHeight*2));await page.waitForFunction(()=>document.querySelector('#gap').classList.contains('on'));expect((await page.textContent('#gap')).includes('토성까지'),'행성 사이에서는 남은 거리를 알려 준다');
+ await page.click('.sw');await page.waitForTimeout(1700);await page.locator('#light').scrollIntoViewIfNeeded();
+ await page.evaluate(()=>localStorage.setItem('helio-depart',Date.now()-600e3));await page.reload();await page.waitForTimeout(500);
+ const row=n=>page.locator('#arrive tr').nth(n).textContent();expect((await row(2)).includes('도착했습니다')&&(await row(3)).includes('뒤'),'10분 전에 떠난 빛은 지구를 지났고 화성에는 아직이다: '+await row(3));
+ await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await page.waitForTimeout(900);await page.click('#resend');expect((await row(0)).includes('3분')&&(await page.textContent('#sent')).includes('방금'),'새 빛을 보내면 수성부터 다시 센다: '+await row(0));
+};

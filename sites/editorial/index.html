@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사이 2026년 겨울호, 갯벌</title><meta name="description" content="계절마다 한곳을 오래 걷는 잡지. 겨울호는 물이 비운 자리, 갯벌입니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23f7f8f8' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23e8380d' d='M4 2h3v12H4zM10 2h3v12h-3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>{const c=document.documentElement.classList;if(performance.getEntriesByType('navigation')[0]?.type==='navigate'&&!location.hash){c.add('hold');addEventListener('load',()=>setTimeout(()=>c.remove('hold'),3e3))}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Song+Myung&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip" href="#story">기사로 건너뛰기</a>
+<header class="bar" id="bar">
+ <a class="bar-name" href="#top"><b>사이</b><span>2026년 겨울호</span></a>
+ <p class="bar-now" id="now" aria-live="off"></p>
+ <div class="size" role="group" aria-label="글자 크기"><button type="button" data-size="-1" aria-label="글자 작게">가<i aria-hidden="true">−</i></button><button type="button" data-size="1" aria-label="글자 크게">가<i aria-hidden="true">+</i></button></div>
+ <button type="button" class="bar-toc" id="openToc" aria-haspopup="dialog">목차</button>
+ <a class="bar-back" data-gallery href="../../">14개 스타일</a>
+ <span class="gauge" id="gauge" aria-hidden="true"></span>
+</header>
+<p class="vh" role="status" id="say"></p>
+
+<dialog id="toc" aria-labelledby="tocT"><div class="toc-in"><div class="toc-top"><h2 id="tocT">목차</h2><button type="button" id="closeToc">닫기</button></div><ol id="tocList"></ol><p id="tocNote"></p></div></dialog>
+
+<main id="top">
+<section class="cover" aria-label="표지">
+ <div class="scene" id="scene">
+  <picture><source media="(max-aspect-ratio:1/1)" srcset="img/cover-tall.webp" width="1123" height="1685"><img class="ph" src="img/cover-page.webp" width="1532" height="1249" fetchpriority="high" alt="물 빠진 갯벌에서 붉은 앞치마를 두른 사람이 나무 썰매를 끌며 걸어가는 뒷모습"></picture>
+  <h1 id="mast" aria-label="사이"><span aria-hidden="true">사</span><span aria-hidden="true">이</span></h1>
+  <canvas id="mirror" aria-hidden="true"></canvas>
+  <picture><source media="(max-aspect-ratio:1/1)" srcset="img/fg-tall.webp"><img class="fg" src="img/fg-wide.webp" alt=""></picture>
+ </div>
+ <div class="cover-foot">
+  <p class="issue">갯벌</p>
+  <p class="cover-line">물이 비운 자리로 걸어 들어가<br>여섯 시간 뒤에 돌아왔다</p>
+  <a class="go" id="go" href="#story">읽기 시작</a>
+ </div>
+</section>
+
+<section class="map" aria-labelledby="mapT">
+ <div class="map-ph"><img src="img/aerial.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="하늘에서 내려다본 갯골. 나뭇가지처럼 갈라진 물길 옆에 붉은 배 한 척이 놓여 있다">
+ <svg viewBox="0 0 1248 832" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="w" id="gully" d="M472 -6C474 30 444 44 462 62C482 78 502 76 486 98C468 114 494 134 505 165C512 200 484 214 487 238C490 268 498 284 522 298C556 316 590 328 607 362C632 400 616 430 606 455C594 486 596 510 608 536C626 570 630 596 618 626C600 664 548 680 540 706C538 734 562 752 592 754C640 746 690 730 728 744C764 758 784 790 800 838"/><path class="r" id="gullyR"/></svg></div>
+ <h2 id="mapT">물길을<br>따라 읽기</h2>
+ <p class="map-lead">갯골은 바다가 드나들며 판 길이다. 여섯 꼭지를 이 물길 따라 놓았다. 읽은 구간은 붉은 선으로 이어진다.</p>
+ <ol id="mapList"></ol>
+</section>
+
+<article id="story" aria-labelledby="storyT">
+ <header class="open">
+  <h2 id="storyT"><span>물이 비운</span> <span>자리</span></h2>
+  <p class="stand">하루에 두 번 바다가 물러난다. 드러난 땅에는 이름도 울타리도 없다. 썰매를 끄는 여자를 따라 물이 돌아올 때까지 걸었다.</p>
+  <p class="by">글과 사진 사이 편집부<br>읽는 데 5분</p>
+ </header>
+
+ <section class="ch c1" id="ch1" data-ch="들어가는 길"><h3>들어가는 길</h3>
+  <div class="txt">
+   <p class="first"><span class="drop">물</span>은 뒷걸음으로 나간다. 파도가 한 번 밀려와 발치를 적시고 물러나면, 다음 파도는 그보다 한 뼘 덜 온다. 그 한 뼘이 모여 포구 앞이 넓어진다. 방파제 끝에 앉아 지켜봐도 눈으로는 알아채기 어렵다. 신발 끈을 묶고 고개를 들면, 아까 물에 떠 있던 배가 옆구리를 대고 누워 있다.</p>
+   <p>여자는 아직 움직이지 않는다. 고무장화를 신고 주홍 앞치마를 두른 채 <span class="ref" role="button" tabindex="0" data-n="1">썰매</span>에 기대어 바다 쪽을 본다. 호미 하나, 갈퀴 하나, 소쿠리 둘, 물 한 병. 짐은 그게 전부다. 시계는 보지 않는다. 무엇을 기다리느냐고 묻자 갯골 건너 말뚝을 가리킨다. 밑동이 드러나면 들어간다고 했다.</p>
+   <p>말뚝 밑동이 검게 드러났다. 여자가 줄을 손에 감는다. 썰매 바닥이 개흙에 닿자 젖은 종이를 끄는 소리가 난다. 육지에서 마지막으로 들은 소리는 식당 환풍기였다. 스무 걸음쯤 지나자 그것도 들리지 않았다.</p>
+   <p>지도마다 이 땅을 다르게 그린다. 어떤 지도에서는 연한 파랑이고, 어떤 지도에서는 점을 찍은 회색이다. 둘 다 맞다. 하루의 절반은 바다이고 나머지 절반은 땅이다. 땅이라고 부르기에는 발밑이 자꾸 움직이고, 바다라고 부르기에는 사람이 너무 멀리까지 걸어 나와 있다.</p>
+  </div>
+  <aside class="notes" aria-label="옆주석"><p id="n1"><b>썰매</b> 갯벌에서 짐을 옮기는 나무 배. 바닥이 넓어 사람은 빠져도 썰매는 뜬다. 한쪽 무릎을 올리고 다른 발로 미는 좁은 것은 널배라고 부른다.</p></aside>
+ </section>
+
+ <section class="ch c2" id="ch2" data-ch="발이 배우는 것"><h3>발이 배우는 것</h3>
+  <aside class="notes" aria-label="옆주석"><p id="n2"><b>개흙</b> 갯바닥에 쌓인 거무스름하고 미끈한 흙. 알갱이가 고울수록 물을 오래 품고, 물을 많이 품을수록 발이 깊이 빠진다.</p><p id="n3"><b>갯골</b> 갯벌에 난 물길. 썰물 때는 남은 물이 빠져나가고, 밀물 때는 이 길로 바다가 먼저 들어온다.</p></aside>
+  <div class="txt">
+   <p>갯벌에서는 발이 먼저 배운다. 처음 열 걸음은 누구나 육지 걸음으로 걷는다. 뒤꿈치부터 딛고 체중을 싣는다. 그러면 발이 빠지고, 빼려고 힘을 주면 반대쪽 발이 더 깊이 들어간다. 장화를 두고 맨발만 빠져나온 사람이 앞에도 있었는지, 포구 쪽 <span class="ref" role="button" tabindex="0" data-n="2">개흙</span>에는 발이 깊이 빠졌던 구멍이 몇 개 남아 있었다.</p>
+   <p>여자의 걸음은 다르다. 발바닥 전체로 평평하게 딛고, 빠지기 전에 다음 발을 옮긴다. 멈추지 않는 것이 요령이라고 했다. 서면 가라앉고, 가면 떠 있다. 그 말을 듣고 나서야 앞사람의 발자국이 왜 그렇게 얕은지 알았다.</p>
+   <p>바닥은 한 가지가 아니다. 물결무늬가 단단히 잡힌 곳은 모래가 섞여 발을 디딜 만하다. 거울처럼 매끈한 곳은 피한다. 흙이 곱고 깊다는 뜻이다. 작은 구멍이 촘촘한 곳은 밟아도 되고, 물이 고여 하늘이 비치는 곳은 돌아간다.</p>
+   <p>여자는 이런 것을 설명하지 않는다. 그냥 조금씩 휘어서 걷는다. 돌아보니 썰매 자국이 구불구불했다. 하늘에서 내려다보면 <span class="ref" role="button" tabindex="0" data-n="3">갯골</span>과 구별되지 않을 것이다. 물도 사람도 이 땅에서는 곧게 가지 않는다.</p>
+  </div>
+ </section>
+
+ <p class="pull" aria-hidden="true"><span class="sink"><span>서면 가라앉고</span></span><span class="float">가면 떠 있다</span></p>
+
+ <section class="ch c3" id="ch3" data-ch="구멍의 주인들">
+  <figure><img src="img/hands.webp" srcset="img/hands-s.webp 1100w,img/hands.webp 2000w" sizes="(max-width:900px) 100vw,66vw" width="2000" height="1333" loading="lazy" decoding="async" alt="개흙 묻은 두 손에 가득 담긴 바지락. 아래로 붉은 그물이 보인다"><figcaption>두 손 가득 건져 올린 바지락. 그물에 담기 전에 작은 것부터 골라낸다.</figcaption></figure>
+  <h3>구멍의<br>주인들</h3>
+  <div class="txt a">
+   <p>멀리서 보면 아무것도 없다. 회색 바닥이 평평하고 조용하다. 쪼그려 앉아 숨을 한 번 고르면 바닥이 움직이기 시작한다. 손톱만 한 게들이 구멍 가장자리로 올라와 집게발로 흙을 떠먹는다. 먹고 난 흙은 동글게 뭉쳐 옆에 내려놓는다. 구멍 둘레마다 좁쌀 같은 흙 구슬이 부챗살처럼 퍼져 있다. 손을 들자 한꺼번에 사라졌다. 누가 불을 끈 것 같았다.</p>
+  </div>
+  <div class="txt b">
+   <p>구멍은 모양만 봐도 주인을 알 수 있다. <span class="ref" role="button" tabindex="0" data-n="4">나란히 난 작은 구멍 두 개</span>는 조개가 숨 쉬는 자리다. 바지락은 깊이 들어가지 않아 호미 날 하나면 닿는다. 국수 가락 같은 흙이 서린 곳 아래에는 갯지렁이가 있다. 비스듬히 파고든 구멍은 게의 집이다. 여자는 구멍을 읽고, 읽은 곳만 판다.</p>
+   <p>호미가 들어갔다 나오면 회색 아래에서 <span class="ref" role="button" tabindex="0" data-n="5">더 검은 흙</span>이 올라온다. 오랫동안 숨을 쉬지 못한 흙이라 냄새가 난다. 삶은 달걀 냄새 같기도 하고 오래된 우물 냄새 같기도 하다. 파낸 자리에는 금세 물이 고이고, 고인 물에 구름이 들어앉는다.</p>
+   <p>바지락 한 줌을 받아 들었다. 무늬가 모두 다르다. 어떤 것은 산등성이를 겹쳐 놓은 것 같고, 어떤 것은 비 오는 창 같다. 손바닥 안에서 껍데기 몇 개가 딸깍, 입을 다물었다. 여자는 잔 것을 골라 도로 묻었다. 왜 묻느냐고 물으니 별걸 다 묻는다는 얼굴을 했다.</p>
+   <p>“내년에도 올 거잖아.”</p>
+  </div>
+  <aside class="notes" aria-label="옆주석"><p id="n4"><b>숨구멍</b> 조개는 물을 들이는 관과 내보내는 관을 따로 뻗는다. 그래서 구멍이 둘이다.</p><p id="n5"><b>검은 흙</b> 산소가 닿지 않는 층. 유기물이 썩으며 생긴 황화물이 흙을 검게 물들인다.</p></aside>
+ </section>
+
+ <section class="tide" id="tide" data-ch="여섯 시간의 기울기" aria-labelledby="tideT">
+  <div class="tide-head"><h3 id="tideT">여섯 시간의 기울기</h3><p>시간 눈금을 좌우로 끌면 물이 들고 난다. 바다는 앞에서만 오지 않고, 가운데 갯골부터 먼저 차오른다.</p></div>
+  <canvas id="sea" role="img" aria-label="갯벌을 옆에서 자른 그림. 왼쪽이 방파제, 오른쪽이 먼바다"></canvas>
+  <div class="tide-ctl">
+   <fieldset><legend class="vh">물때</legend><label><input type="radio" name="mul" value="0"><span>조금</span></label><label><input type="radio" name="mul" value="1"><span>세물</span></label><label><input type="radio" name="mul" value="2" checked><span>사리</span></label></fieldset>
+   <div class="curve"><canvas id="curve" aria-hidden="true"></canvas><input id="time" type="range" min="0" max="1440" step="10" value="560" aria-label="시각"></div>
+   <button type="button" id="play" aria-pressed="false">하루 흘려보내기</button>
+  </div>
+  <div class="read"><p class="clock" id="clock"></p><p id="msg" aria-live="polite"></p><dl><div><dt>물 높이</dt><dd id="lvl"></dd></div><div><dt>걸어 나갈 거리</dt><dd id="far"></dd></div><div><dt id="nextL">다음 간조</dt><dd id="next"></dd></div></dl></div>
+  <p class="fine">가상의 포구를 기준으로 계산한 그림이다. 실제로 갯벌에 들어갈 때는 그날의 물때 예보를 확인하고, 혼자서는 가지 말아야 한다.</p>
+ </section>
+
+ <section class="night" id="ch4" data-ch="물이 돌아오는 소리">
+  <figure><img src="img/night.webp" width="2000" height="1333" loading="lazy" decoding="async" alt="해 질 무렵 이마에 등을 켜고 갯벌에서 일하는 세 사람. 가까운 사람의 웃옷만 붉다"></figure>
+  <h3>물이 돌아오는<br>소리</h3>
+  <div class="txt">
+   <p class="big">물은 앞에서 오지 않는다. 먼저 옆에서 온다. 갯골이 조용히 차오르고, 조금 전에 건너온 얕은 고랑이 어느새 무릎 깊이가 된다.</p>
+   <p>먼바다만 보고 있던 사람은 등 뒤가 잠기는 것을 모른다. 그래서 여자는 바다 대신 고랑을 본다. 고랑물이 멎었다가 방향을 바꾸는 때, 그때가 돌아설 때다. 호미를 썰매에 던져 넣고 허리를 한 번 편다. 서두르지도 머뭇거리지도 않는다.</p>
+   <p>해가 구름 아래로 내려가면서 갯벌 전체가 한 번 밝아졌다. 하나둘 이마에 불을 켰다. 흩어져 있던 사람들이 그제야 보였다. 셋인 줄 알았는데 다섯이었다. 서로 부르지 않고도 비슷한 때에 허리를 폈고, 비슷한 속도로 포구 쪽을 향했다.</p>
+   <p>돌아오는 썰매는 무거워서 소리가 낮았다. 뒤에서 물소리가 따라왔다. 파도 소리와는 달랐다. 수많은 구멍으로 물이 스며들며 공기가 빠져나오는 소리, 작은 입 여럿이 한꺼번에 무언가를 말하려다 마는 소리였다. 방파제에 올라 돌아보았을 때 우리가 걸은 자국은 절반쯤 남아 있었다. 신발을 씻고 다시 보니 없었다.</p>
+   <p>여자가 썰매를 말뚝에 묶었다. 내일은 <span class="ref" role="button" tabindex="0" data-n="6">오십 분쯤 늦게</span> 오면 된다고 했다. 바다가 그만큼 늦게 비니까. 식당 환풍기가 다시 돌고 있었다. 누워 있던 배들은 몸을 일으켜 물 위에 떠 있었다. 아까 그 땅은 어디에도 보이지 않았다. 지금 지도를 그린다면 파랑으로 칠해야 한다. 여섯 시간 뒤에는 다시 물어봐야 한다.</p>
+  </div>
+  <aside class="notes" aria-label="옆주석"><p id="n6"><b>오십 분</b> 지구가 한 바퀴 도는 동안 달도 같은 방향으로 조금 나아간다. 그만큼 더 돌아야 달과 마주하므로 물때는 날마다 오십 분쯤 늦어진다.</p></aside>
+ </section>
+</article>
+
+<section class="words" id="words" data-ch="갯벌 낱말" aria-labelledby="wordsT">
+ <h2 id="wordsT">갯벌 낱말</h2><p class="words-lead">낱말을 누르면 뜻이 열린다.</p>
+ <div id="flow"></div>
+</section>
+
+<footer class="end" id="end">
+ <div class="end-txt"><p class="next">봄호는 <b>부엌</b>입니다</p><p>불을 켜기 전과 끈 뒤의 이야기를 모읍니다.<br>2027년 3월에 나옵니다.</p></div>
+ <canvas id="drown" role="img" aria-label="붉은 제호 사이가 밀물에 잠겨 물결에 일렁인다"></canvas>
+ <div class="colo"><p>사이는 가상의 잡지이며, 기사 속 포구와 인물은 실제가 아닙니다.</p><p>읽던 위치와 글자 크기는 지금 쓰는 브라우저에만 저장됩니다.</p><p><a href="#top">표지로</a><a href="../../">14개 스타일 모두 보기</a></p></div>
+</footer>
+</main>
+<script type="module" src="main.js"></script></body></html>

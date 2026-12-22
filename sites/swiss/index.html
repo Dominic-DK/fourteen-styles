@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raster 타이포그래피 전시관</title><meta name="description" content="스위스 타이포그래피 포스터 214점을 전시합니다. 격자 위에서 포스터를 직접 짜 보고 관람을 예약하세요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23e5231b' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23fff' d='M2 2h2v4H2z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="overlay" aria-hidden="true"></div>
+<header class="top g"><a class="mark" href="#main">Raster</a>
+<nav aria-label="주 메뉴"><a href="#programme">프로그램</a><a href="#lab">포스터 짜기</a><a href="#visit">관람 예약</a></nav>
+<label class="gridsw"><input type="checkbox" id="grid"> 격자 보기</label><a class="back" data-gallery href="../../">14개 스타일</a></header>
+<main id="main">
+<section class="hero" aria-labelledby="t"><svg id="rings" viewBox="0 0 1200 1200" aria-hidden="true"></svg>
+<h1 id="t"><span>격자와</span><span>그 바깥</span></h1>
+<p class="g"><span>타이포그래피 포스터 214점</span><span>2027년 1월 8일부터 4월 25일까지</span><span>서울 성수동 Raster 1, 2층</span></p></section>
+
+<section id="programme" class="sec"><div class="g head"><h2>프로그램</h2><fieldset class="filter"><legend class="vh">프로그램 종류</legend>
+<label><input type="radio" name="k" value="" checked><span>전체</span></label><label><input type="radio" name="k" value="전시"><span>전시</span></label><label><input type="radio" name="k" value="강연"><span>강연</span></label><label><input type="radio" name="k" value="워크숍"><span>워크숍</span></label></fieldset></div>
+<ol id="list"></ol><p id="count" class="vh" role="status"></p></section>
+
+<section id="lab" class="lab"><div class="g"><div class="ctl"><h2>포스터 짜기</h2><p>열과 각도만 바꿔도 문장이 다르게 읽힙니다.</p>
+<label>문장<input id="txt" maxlength="14" value="한 칸 비워 두기"></label>
+<label>열 <output id="oc">6</output><input id="cols" type="range" min="2" max="12" value="6"></label>
+<label>각도 <output id="oa">-12°</output><input id="ang" type="range" min="-45" max="45" value="-12"></label>
+<fieldset class="ink"><legend>색</legend><label><input type="radio" name="c" value="#e5231b,#fff,#111" checked><span style="--a:#e5231b;--b:#111"></span>빨강</label><label><input type="radio" name="c" value="#1b3fd6,#fff,#ffd400"><span style="--a:#1b3fd6;--b:#ffd400"></span>파랑</label><label><input type="radio" name="c" value="#ffd400,#111,#e5231b"><span style="--a:#ffd400;--b:#e5231b"></span>노랑</label><label><input type="radio" name="c" value="#111,#fff,#e5231b"><span style="--a:#111;--b:#e5231b"></span>검정</label></fieldset>
+<button id="save" type="button">SVG로 저장</button></div>
+<div class="stage"><svg id="poster" viewBox="0 0 600 848" role="img" aria-label="포스터 미리보기"></svg></div></div></section>
+
+<section class="feature g"><img src="img/stair.webp" width="800" height="1200" alt="나선 계단을 바로 아래에서 올려다본 흑백 사진" loading="lazy"><div><h2>사진도 활자처럼</h2><p>1950년대 취리히와 바젤의 디자이너는 사진, 활자, 여백을 같은 격자 위에 배치했습니다. 2층 전시실에는 원본 포스터와 당시 밑그림을 나란히 걸어 두었습니다.</p><p>밑그림 위의 연필선을 따라가면 왜 제목이 왼쪽 끝에 붙었는지, 왜 한 칸이 비었는지 보입니다.</p></div></section>
+
+<section id="visit" class="visit"><div class="g"><h2>관람 예약</h2><form id="form" novalidate>
+<label class="pr">프로그램<select id="prog"></select></label>
+<fieldset class="days"><legend>날짜 <strong id="picked"></strong></legend><div class="wk" id="wk"><div id="months"></div><button type="button" data-w="-7" aria-label="이전 주">←</button><button type="button" data-w="7" aria-label="다음 주">→</button></div><div id="days"></div><p id="week" class="vh" role="status"></p></fieldset>
+<fieldset class="times"><legend>입장 시각</legend><div id="times"></div></fieldset>
+<div class="two"><label>인원<span class="step"><button type="button" data-d="-1" aria-label="한 명 줄이기">−</button><output id="n">2</output><button type="button" data-d="1" aria-label="한 명 늘리기">+</button></span></label>
+<label>이름<input id="name" maxlength="60" autocomplete="name" aria-describedby="err"></label></div><p id="err" role="alert"></p>
+<button class="go" type="submit"><span id="sum"></span><span id="go">예약하기</span></button></form>
+<div id="ticket" tabindex="-1" role="region" aria-label="입장권"></div></div></section>
+</main>
+<footer class="g"><strong>Raster</strong><p>서울 성동구 성수이로 88, 1·2층<br>화요일-일요일 10:00-19:00, 월요일 휴관</p><p>가상의 전시관입니다.<br>예약은 이 브라우저에만 남습니다.</p><a data-gallery2 href="../../">14개 스타일 모두 보기</a></footer>
+<script type="module" src="main.js"></script></body></html>

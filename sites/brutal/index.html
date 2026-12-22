@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>난리책방 헌책 장터</title><meta name="description" content="헌책을 사고, 책방 주인과 값을 흥정하고, 다 읽은 책은 값을 매겨 파세요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 1h14v14H1z'/%3E%3Cpath fill='%23ff6fb5' d='M3 3h4v10H3z'/%3E%3Cpath fill='%23ffd500' d='M9 5h4v8H9z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip" href="#shop">책더미 건너뛰고 책 고르기</a>
+<header class="top"><a class="mark" href="#main" aria-label="난리책방 처음으로"><svg viewBox="0 0 44 40" aria-hidden="true"><g stroke="#0b0b0b" stroke-width="3"><path fill="#ff6fb5" d="M3 6h10v31H3z"/><path fill="#ffd500" d="M13 12h9v25h-9z"/><path fill="#b6f22e" d="m24 10 9-3 9 28-9 3z"/></g></svg></a>
+<nav aria-label="주 메뉴"><a href="#shop">책 고르기</a><a href="#haggle">값 흥정</a><a href="#sell">내 책 팔기</a><a href="#market">장 서는 날</a></nav>
+<a class="back" data-gallery href="../../">14개 스타일 보기</a>
+<button class="cartbtn" type="button" data-cart><span>장바구니</span> <b data-count>0</b></button></header>
+<main id="main">
+<section class="hero" aria-labelledby="t">
+<div class="sign"><p>헌책이 쏟아졌습니다. <br>집어 던져도 됩니다.</p><div><a class="btn y" href="#shop">책 고르기</a><button class="btn w" id="shake" type="button">한 번 더 엎기</button></div></div>
+<h1 id="t"><span><i>난</i><svg viewBox="0 0 430 432" preserveAspectRatio="none" aria-hidden="true"><path d="M402 0V71H430V202H402V295H268V232Q256 238 237 240Q218 244 188 244Q158 246 112 246Q66 246 0 246V9H126V138Q163 138 190 134Q216 132 240 125L268 212V0ZM11 259H155V313H407V432H11Z"/></svg></span><span><i>리</i><svg viewBox="0 0 414 434" preserveAspectRatio="none" aria-hidden="true"><path d="M0 153H115V140H0V18H256V206Q256 214 245 222Q233 230 214 236Q196 241 176 244Q156 246 140 246V260Q178 258 200 253Q224 248 236 242Q250 236 256 233H256L277 322V0H414V434H277V388Q262 394 236 398Q210 402 179 404Q148 406 116 406Q85 406 59 402Q32 398 16 390Q0 382 0 368Z"/></svg></span><span><i>책</i><svg viewBox="0 0 430 432" preserveAspectRatio="none" aria-hidden="true"><path d="M340 76V0H430V275H340V198H324V275H238V206L218 272Q202 262 179 255Q156 248 130 246L142 200Q123 226 94 244Q66 262 27 269L0 150Q14 144 25 137Q36 130 43 115H9V20H54Q54 16 54 11Q54 6 54 0H184Q185 6 185 10Q185 16 185 20H228V115H176Q175 120 174 124Q173 129 172 134Q209 135 238 145V4H324V76ZM290 406H27V286H430V432H290Z"/></svg></span><span><i>방</i><svg viewBox="0 0 430 436" preserveAspectRatio="none" aria-hidden="true"><path d="M430 190H402V266H350Q380 272 397 296Q414 320 414 350Q414 376 402 396Q391 416 371 426Q351 436 326 436H91Q66 436 46 426Q26 415 14 396Q2 376 2 350Q4 326 15 306Q27 287 47 276Q66 264 91 264H268V0H402V60H430ZM140 6H256V248H0V6H117V42H140ZM117 136V174H140V136ZM128 345H288Q290 345 291 344Q292 344 292 340Q292 337 291 336Q290 336 288 336H128Q126 336 125 336Q124 337 124 340Q124 344 125 344Q126 345 128 345Z"/></svg></span></h1>
+<div id="pit" role="group" aria-label="책더미" aria-describedby="pith"></div>
+<p id="pith" class="vh">좌우 화살표로 책을 고르고, 위 화살표로 던지고, 엔터로 책을 펼칩니다.</p>
+</section>
+
+<section id="shop" class="shop" aria-labelledby="sh"><div class="shophead"><h2 id="sh">한 권씩만<br>있습니다</h2><p>팔리면 끝입니다. 책 상태는 있는 대로 적었으니 마음에 들면 값을 흥정해 보세요.</p></div>
+<div class="tabs"><fieldset><legend class="vh">갈래</legend><div id="tabs"></div></fieldset><label class="sort"><input type="checkbox" id="cheap"><span>싼 책부터</span></label></div>
+<p id="count" class="vh" role="status"></p><ul id="grid"></ul></section>
+
+<section id="haggle" class="hag" aria-labelledby="hh"><div class="talk"><h2 id="hh">얼마면<br>사시겠어요?</h2><div class="say"><p id="say" role="status"></p></div>
+<div class="rope" id="rope" aria-hidden="true"></div>
+<form id="offer" novalidate><label for="pick">흥정할 책</label><select id="pick"></select>
+<label for="won">부를 값</label><div class="wonrow"><button type="button" data-w="-500" aria-label="500원 내리기">−</button><input id="won" inputmode="numeric" autocomplete="off" aria-describedby="werr"><button type="button" data-w="500" aria-label="500원 올리기">+</button></div>
+<p id="werr" role="alert"></p><div class="acts"><button class="btn k" id="call" type="submit">이 값에 주세요</button><button class="btn w" id="take" type="button"></button></div></form></div>
+<div class="scene"><svg id="owner" viewBox="0 -210 800 850" role="img" aria-label="계산대에 앉은 책방 주인"></svg><div id="deskbook"></div></div></section>
+
+<section id="sell" class="sell" aria-labelledby="lh"><h2 id="lh">다 읽은 책도 삽니다</h2>
+<form id="sf" novalidate>
+<label class="f">책 제목<input id="st" maxlength="14" autocomplete="off" placeholder="표지에 적힌 대로" aria-describedby="serr"></label>
+<label class="f">뒤표지 정가<input id="sp" inputmode="numeric" autocomplete="off" value="15000" aria-describedby="serr"></label>
+<fieldset class="f"><legend>갈래</legend><div class="seg" id="sg"></div></fieldset>
+<label class="f">펴낸 해 <output id="yo"></output><input id="sy" type="range" min="1970" max="2026" value="2014"></label>
+<fieldset class="f"><legend>상태</legend><div class="seg" id="ss"></div></fieldset>
+<fieldset class="f"><legend>특이 사항</legend><div class="seg"><label><input type="checkbox" id="x1"><span>초판</span></label><label><input type="checkbox" id="x2"><span>저자 서명</span></label><label><input type="checkbox" id="x3"><span>낙서 있음</span></label></div></fieldset>
+<p id="serr" role="alert"></p></form>
+<div class="mybook"><svg id="mybook" viewBox="0 0 340 460" role="img" aria-label="내가 팔 책의 표지 미리보기"></svg></div>
+<div class="paper"><div class="rcpt"><h3>매입 전표</h3><dl id="lines"></dl><p class="tot"><span>드리는 값</span><output id="tot"></output></p><p id="word"></p><button class="btn p" id="sbtn" type="submit" form="sf">이 값에 팔게요</button></div><div id="sdone" tabindex="-1" aria-live="polite"></div></div></section>
+
+<section id="market" class="market" aria-labelledby="mh"><svg class="awn" viewBox="-4 0 1408 128" aria-hidden="true"><g stroke="#0b0b0b" stroke-width="5"><path fill="#ff4a2b" d="M0 -6h100v80a50 48 0 0 1-100 0z"/><path fill="#fff" d="M100 -6h100v80a50 48 0 0 1-100 0z"/><path fill="#ff4a2b" d="M200 -6h100v80a50 48 0 0 1-100 0z"/><path fill="#fff" d="M300 -6h100v80a50 48 0 0 1-100 0z"/><path fill="#ff4a2b" d="M400 -6h100v80a50 48 0 0 1-100 0z"/><path fill="#fff" d="M500 -6h100v80a50 48 0 0 1-100 0z"/><path fill="#ff4a2b" d="M600 -6h100v80a50 48 0 0 1-100 0z"/><path fill="#fff" d="M700 -6h100v80a50 48 0 0 1-100 0z"/><path fill="#ff4a2b" d="M800 -6h100v80a50 48 0 0 1-100 0z"/><path fill="#fff" d="M900 -6h100v80a50 48 0 0 1-100 0z"/><path fill="#ff4a2b" d="M1000 -6h100v80a50 48 0 0 1-100 0z"/><path fill="#fff" d="M1100 -6h100v80a50 48 0 0 1-100 0z"/><path fill="#ff4a2b" d="M1200 -6h100v80a50 48 0 0 1-100 0z"/><path fill="#fff" d="M1300 -6h100v80a50 48 0 0 1-100 0z"/></g></svg>
+<h2 id="mh">장은 주말에 섭니다</h2><div class="plate"><p id="now"></p></div>
+<dl><div><dt>토요일</dt><dd>11시부터 18시까지</dd></div><div><dt>일요일</dt><dd>11시부터 16시까지</dd></div><div><dt>비 오는 날</dt><dd>지하 창고에서</dd></div></dl>
+<svg class="tent" viewBox="0 0 440 330" role="img" aria-label="책 상자를 늘어놓은 파란 천막"><g stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round"><path d="M52 120v202M388 120v202" stroke-width="12"/><path fill="#b6f22e" d="M84 146h21v50h-21z"/><path fill="#fff" d="M105 159h21v37h-21z"/><path fill="#ff4a2b" d="M126 142h21v54h-21z"/><path fill="#ffd500" d="M147 155h21v41h-21z"/><path fill="#ff6fb5" d="M168 138h21v58h-21z"/><path fill="#fff" d="M76 196h121v54H76z"/><path d="M76 223h121"/><path fill="#b6f22e" d="M244 136h21v60h-21z"/><path fill="#fff" d="M265 149h21v47h-21z"/><path fill="#ff4a2b" d="M286 162h21v34h-21z"/><path fill="#ffd500" d="M307 145h21v51h-21z"/><path fill="#ff6fb5" d="M328 158h21v38h-21z"/><path fill="#fff" d="M236 196h121v54H236z"/><path d="M236 223h121"/><path fill="#ff6fb5" d="M158 236h21v34h-21z"/><path fill="#b6f22e" d="M179 219h21v51h-21z"/><path fill="#fff" d="M200 232h21v38h-21z"/><path fill="#ff4a2b" d="M221 215h21v55h-21z"/><path fill="#ffd500" d="M242 228h21v42h-21z"/><path fill="#fff" d="M150 270h121v54H150z"/><path d="M150 297h121"/><path fill="#2f5bff" d="M220 14L428 112v34H12v-34z"/><path fill="#fff" d="M220 14l70 98v34H150v-34z"/><path d="M12 112h416M220 14V-6"/><path d="M0 324h440"/></g><text x="220" y="100" text-anchor="middle" font-size="40">난리</text></svg><p class="how">헌책골목 끝 파란 천막입니다. 팔 책은 한 번에 스무 권까지 받고, 값은 그 자리에서 현금으로 드립니다. 곰팡이가 핀 책은 받지 않습니다.</p></section>
+</main>
+<footer><p class="bye">읽고 또 파세요</p><p>난리책방과 이곳의 책, 저자는 모두 가상입니다. 주문과 접수 내역은 지금 기기에만 남습니다.</p><a href="#main">맨 위로</a><a href="../../">14개 스타일 모두 보기</a></footer>
+<nav class="dock" aria-label="바로 가기"><a href="#shop">책</a><a href="#haggle">흥정</a><a href="#sell">팔기</a><button type="button" data-cart>바구니 <b data-count>0</b></button></nav>
+<dialog id="book" aria-labelledby="bt"></dialog>
+<dialog id="cart" aria-labelledby="ct"></dialog>
+<script type="module" src="main.js"></script></body></html>

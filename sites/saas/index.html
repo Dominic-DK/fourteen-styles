@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay 장애 대응</title><meta name="description" content="알림을 묶고, 당번을 깨우고, 원인이 된 변경을 찾아 되돌립니다. 가입 없이 바로 시연해 보세요.">
+<meta name="theme-color" content="#07100d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307100d'/%3E%3Cpath d='M5 20h7l4-12 4 16 3-4h4' fill='none' stroke='%23ff9a5c' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asta+Sans:wght@400..700&family=Spline+Sans+Mono:wght@400..600&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><a class="mark" href="#main" aria-label="Relay 처음으로"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 15h7l5-12 5 18 4-6h7"/></svg>Relay</a>
+<nav aria-label="주 메뉴"><a href="#demo">시연</a><a href="#group">알림 묶기</a><a href="#duty">당번</a><a href="#report">회고</a><a href="#price">요금</a></nav>
+<div class="tr"><button type="button" class="kbtn" data-palette aria-haspopup="dialog"><span>명령</span><kbd>⌘K</kbd></button><a data-gallery href="../../">14개 스타일</a></div></header>
+
+<main id="main">
+<section class="hero" aria-labelledby="t">
+<canvas class="ribbon" id="ribbon" aria-hidden="true"></canvas>
+<div class="intro"><h1 id="t"><span>새벽 3시에 깨도</span> <span>금방 다시 잡니다</span></h1>
+<p>알림을 묶고, 당번을 깨우고, 원인이 된 변경을 찾아 되돌립니다.</p>
+<div class="acts"><button type="button" class="btn hot" id="heroGo">장애 일으키기</button><a class="btn ghost" href="#start">무료로 시작하기</a></div></div>
+
+<div class="win" id="demo" role="region" aria-label="Relay 시연 화면">
+ <div class="bar"><strong>하늘마트 운영실</strong><span class="onduty">당번 <b id="who">서지안</b></span><span class="speed">시연 시간은 16배 빠르게 흐릅니다</span><time id="clock" class="num">02:50:00</time></div>
+ <div class="svcs" id="svcs" role="group" aria-label="서비스 목록"></div>
+ <div class="plot"><div class="ph"><h2 id="svcName">결제</h2><div class="read"><span>응답 시간 <b id="vMs" class="num">0</b>ms</span><span>실패 <b id="vEr" class="num">0</b>%</span></div></div>
+  <canvas id="chart" tabindex="0" role="img" aria-label="응답 시간 그래프" aria-describedby="chartHelp"></canvas><p id="chartHelp" class="vh">좌우 화살표 키로 이전 수치를 확인합니다.</p><p id="probe" class="vh" role="status"></p></div>
+ <div class="side" id="side"></div>
+ <div class="log"><h3>기록</h3><div id="logbox" role="log" tabindex="0" aria-label="장애 기록"><ol id="log"></ol></div></div>
+ <div class="push" id="push" hidden></div>
+</div></section>
+
+<section id="group" class="group" aria-labelledby="gt">
+<div class="ghead"><h2 id="gt">287번 울릴 <span id="gnight">밤에</span><br><span id="gcalls">287번</span><span id="gonly"> 다</span> 울립니다</h2>
+<p>같은 원인의 알림은 한 줄기로 묶고, 단발성 알림은 전화 없이 아침에 모아 보여 줍니다.</p></div>
+<div class="rain"><canvas id="rain" role="img" aria-label="밤사이 알림"></canvas><div class="hours num" aria-hidden="true"><span>23시</span><span>1시</span><span>3시</span><span>5시</span><span>7시</span></div></div>
+<div class="gctl"><label for="win">묶는 간격 <output id="winOut" class="num">0분</output></label><input id="win" type="range" min="0" max="40" value="0"><p id="gnote" role="status"></p></div>
+<div id="beams" class="beams"></div>
+<p id="beamInfo" class="beaminfo" role="status"></p>
+</section>
+
+<section id="duty" class="duty" aria-labelledby="dt">
+<div class="dial" id="dial"><svg viewBox="0 0 640 640" aria-hidden="true"></svg><div class="hub" id="knob" role="slider" tabindex="0" aria-label="장애 발생 시각" aria-valuemin="0" aria-valuemax="1435"><b id="dTime" class="num">03:20</b><span id="dWho"></span></div></div>
+<div class="dtext"><h2 id="dt">지금 터지면<br>누가 깰까요</h2>
+<p>시계 바늘을 돌려 보세요. 쉬는 팀원을 빼면 남은 인원이 당번을 바로 다시 나눕니다.</p>
+<div class="days" id="ddays" role="group" aria-label="요일"></div>
+<ol class="chain" id="chain"></ol>
+<fieldset class="wait"><legend>다음 당번 호출까지</legend><label><input type="radio" name="wait" value="3"><span>3분</span></label><label><input type="radio" name="wait" value="5" checked><span>5분</span></label><label><input type="radio" name="wait" value="10"><span>10분</span></label></fieldset></div>
+<div class="crew" id="crew" role="group" aria-label="이번 주 밤 당번"></div>
+<p id="crewMsg" class="crewmsg" role="status"></p>
+</section>
+
+<section id="report" class="report" aria-labelledby="rt">
+<div class="rhead"><h2 id="rt">아침에는 회고가<br>이미 쓰여 있습니다</h2><p id="rsrc"></p></div>
+<article class="sheet"><header><h3 id="rTitle"></h3><p id="rMeta"></p></header>
+<svg id="rChart" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"></svg>
+<ol id="rLines"></ol>
+<div class="todo"><h4>다시 겪지 않으려면</h4><ul id="todos"></ul><form id="todoForm"><label for="todoIn" class="vh">할 일</label><input id="todoIn" maxlength="60" placeholder="재발 방지 할 일을 적고 Enter"><button type="submit">추가</button></form></div>
+<footer><button type="button" class="btn ink" id="rSave">마크다운으로 받기</button><button type="button" class="btn line" id="rCopy">회고 복사</button><span id="rMsg" role="status"></span></footer></article>
+</section>
+
+<section id="price" class="price" aria-labelledby="pt">
+<div class="phead"><h2 id="pt">당번을 서는 사람만 셉니다</h2>
+<fieldset class="seg"><legend class="vh">결제 주기</legend><label><input type="radio" name="cy" value="m" checked><span>월간 결제</span></label><label><input type="radio" name="cy" value="y"><span>연간 결제 · 2개월 할인</span></label></fieldset></div>
+<p class="big"><output id="won" class="num" for="ppl">0</output><span id="per"><b>원</b><small>월 기준</small></span></p>
+<div class="people"><div id="bars" aria-hidden="true"></div><input id="ppl" type="range" min="1" max="120" value="48" aria-label="당번 인원"><p><b id="pn" class="num">48</b>명</p></div>
+<div class="calc"><dl id="lines"></dl>
+<fieldset class="adds"><legend>추가 옵션</legend><label><input type="checkbox" id="aCall"><span>전화로 깨우기<small>유료 인원당 월 3,000원</small></span></label><label><input type="checkbox" id="aKeep"><span>기록 2년 보관<small>작업 공간당 월 40,000원</small></span></label></fieldset></div>
+</section>
+
+<section id="start" class="start" aria-labelledby="st">
+<canvas class="ribbon" id="ribbon2" aria-hidden="true"></canvas>
+<h2 id="st">오늘 밤 당번은<br>정하셨나요</h2>
+<form id="join" novalidate><div><label for="team">팀 이름</label><input id="team" autocomplete="organization" maxlength="24" placeholder="예: 하늘마트 운영팀" aria-describedby="jerr"></div><div><label for="mail">회사 메일</label><input id="mail" type="email" autocomplete="email" placeholder="ops@team.kr" aria-describedby="jerr"></div><button class="btn hot" type="submit">작업 공간 만들기</button><p id="jerr" role="alert"></p></form>
+<div id="joined" tabindex="-1" aria-live="polite"></div>
+</section>
+</main>
+<footer class="foot"><span class="mark">Relay</span><p>시연용 가상 서비스입니다. 입력한 내용은 이 브라우저에만 저장되며 실제 메일은 발송되지 않습니다.</p><button type="button" data-palette aria-haspopup="dialog">명령 창 열기</button><a href="../../">14개 스타일 모두 보기</a></footer>
+
+<dialog id="pal" aria-label="명령 창"><input id="pq" role="combobox" aria-expanded="true" aria-controls="pl" aria-label="명령 찾기" autocomplete="off" placeholder="명령어, 초성(ㄷㅂㅅㄱ), 인원(40명) 입력"><ul id="pl" role="listbox" aria-label="명령"></ul><p class="phint"><kbd>↑</kbd><kbd>↓</kbd> 고르기 <kbd>Enter</kbd> 실행 <kbd>Esc</kbd> 닫기</p></dialog>
+<script type="module" src="main.js"></script></body></html>

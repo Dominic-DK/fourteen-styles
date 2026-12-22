@@ -1,0 +1,25 @@
+export default async({page,vp,expect})=>{
+ const at=k=>page.locator(`.pc[data-k="${k}"]`).evaluate(e=>[+e.style.getPropertyValue('--x'),+e.style.getPropertyValue('--y'),e.style.getPropertyValue('--r')]);
+ const a=await at('tiger'),b=await page.locator('.pc[data-k="tiger"]').boundingBox(),cx=b.x+b.width/2,cy=b.y+b.height/2;
+ if(vp==='mobile')await page.touchscreen.tap(cx,cy);
+ await page.mouse.move(cx,cy);await page.mouse.down();await page.mouse.move(cx+50,cy+90,{steps:5});await page.mouse.up();
+ const c=await at('tiger');expect(c[0]>a[0]+.02&&c[1]>a[1]+.05,`호랑이 탈을 끌면 따라옴 ${a} → ${c}`);
+ const k=await page.locator('.pc[data-k="tiger"] .knob').boundingBox();await page.mouse.move(k.x+k.width/2,k.y+k.height/2);await page.mouse.down();await page.mouse.move(k.x+k.width/2+10,k.y+90,{steps:5});await page.mouse.up();
+ const r=await at('tiger');expect(parseFloat(r[2])>parseFloat(c[2])+10,`손잡이로 돌아감 ${c[2]} → ${r[2]}`);
+ await page.locator('.pc[data-k="drum"]').focus();const d0=await at('drum');await page.keyboard.press('ArrowRight');await page.keyboard.press('r');const d1=await at('drum');expect(d1[0]>d0[0]&&d1[2]!==d0[2],'키보드로 옮기고 돌림');
+ await page.reload();expect(Math.abs((await at('tiger'))[0]-r[0])<.001,'새로 열어도 조각 자리 유지');
+ await page.click('#tidy');expect(Math.abs((await at('tiger'))[0]-a[0])<.001,'제자리로');
+ await page.click('#png');expect((await page.textContent('#pmsg')).includes('없습니다'),'빈 일정표는 저장 대신 안내');
+ await page.locator('.fly',{hasText:'호랑이 장가'}).click();expect((await page.textContent('#dock')).includes('1개'),'전단 하나 붙음');
+ await page.locator('.fly',{hasText:'인쇄기 합주'}).click();expect((await page.textContent('#dock')).includes('30분 겹'),'겹치는 시간을 알려 줌: '+await page.textContent('#dock'));
+ await page.click('[data-do=swap]');expect(await page.locator('.fly[aria-pressed=true]').count()===1&&(await page.textContent('#picks')).includes('인쇄기 합주'),'이걸로 바꾸기');
+ await page.locator('.fly',{hasText:'골목 롤러장'}).click();await page.click('[data-do=both]');expect((await page.textContent('#picks')).includes('겹침'),'둘 다 붙이면 겹침 표시');
+ await page.locator('.days label',{hasText:'16일'}).click();await page.locator('.fly',{hasText:'강강술래'}).click();
+ const px=()=>page.waitForTimeout(350).then(()=>page.locator('#poster').evaluate(c=>c.dataset.n+c.toDataURL('image/jpeg',.3).length));const p0=await px();await page.fill('#who','옆집 민수');const p1=await px();expect(p0!==p1&&p1.startsWith('3'),'포스터에 공연 3개와 이름이 그려짐');
+ const [dl]=await Promise.all([page.waitForEvent('download'),page.click('#png')]);expect(dl.suggestedFilename().endsWith('.png'),'PNG 저장');
+ await page.locator('[data-rm]').first().click();expect(await page.locator('#picks li').count()===2,'목록에서 떼기');
+ await page.locator('#pins button',{hasText:'옥상'}).click();expect((await page.textContent('#stage')).includes('무성영화'),'지도에서 무대를 고르면 그 무대 공연이 나옴');
+ await page.click('#form [type=submit]');expect((await page.textContent('#err')).includes('이름'),'이름 없이 끊으면 안내');
+ await page.fill('#name','박하늘');await page.click('.step button[data-d="1"]');await page.click('#form [type=submit]');expect((await page.textContent('#done')).includes('64,000원'),'이틀표 두 장 값');
+ await page.reload();expect((await page.textContent('#done')).includes('박하늘')&&(await page.textContent('#cnt'))==='2','새로 열어도 표와 일정 유지');
+};

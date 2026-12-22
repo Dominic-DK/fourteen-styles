@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABYSS 해저협곡 관측 콘솔</title><meta name="description" content="수심을 정하고, 음파에 잡힌 신호를 카메라로 확인해 분류하고 기록합니다.">
+<meta name="theme-color" content="#020b0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23020b0d' d='M0 0h16v16H0z'/%3E%3Cg fill='none' stroke='%23c8ff57'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Ccircle cx='8' cy='8' r='2.5'/%3E%3Cpath d='M8 8l4-4'/%3E%3C/g%3E%3C/svg%3E">
+<script>
+/* 협곡 지형 격자. 64만 칸을 화면 쪽에서 채우면 여는 동안 멈추므로 옆 스레드가 채워 보낸다(soil).
+   그 전에 읽는 칸은 읽을 때 계산한다(at). 아래 글꼴 목록보다 앞에 있어야 기다리지 않고 바로 돈다 */
+const LAND=(()=>{
+const N=800,W=4200,PHI=.62;let terr=new Float32Array(N*N).fill(NaN);
+const h2=(x,y)=>{let n=Math.imul(x,374761393)+Math.imul(y,668265263)|0;n=Math.imul(n^n>>>13,1274126177);return((n^n>>>16)>>>0)/4294967296};
+const vn=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,a=u*u*u*(u*(u*6-15)+10),b=v*v*v*(v*(v*6-15)+10),p=h2(i,j),q=h2(i+1,j),r=h2(i,j+1),s=h2(i+1,j+1);return p+(q-p)*a+(r-p)*b+(p-q-r+s)*a*b};
+const fbm=(x,y,o)=>{let s=0,a=.5,t=0;for(let i=0;i<o;i++){s+=a*vn(x,y);t+=a;a*=.5;const k=x*1.62-y*1.18;y=x*1.18+y*1.62+7.3;x=k+3.1}return s/t};
+const cs=Math.cos(PHI),sn=Math.sin(PHI);
+const land=k=>{const x=(k%N/(N-1)*2-1)*W,y=((k/N|0)/(N-1)*2-1)*W,u=x*cs+y*sn,v=-x*sn+y*cs+230*Math.sin(u/760)+130*Math.sin(u/310);
+ const f=fbm(x/780+11,y/780+4,5),g=1-Math.sqrt((fbm(x/420+31,y/420+9,4)*2-1)**2+.012);const d=Math.abs(v)/(610+80*Math.sin(u/540+1))*(.52+f*.72+g*.3-.12);
+ terr[k]=3830/(1+d**4)+150*(fbm(x/240,y/240,3)-.5)*Math.min(1,d);return terr[k]},at=k=>{const v=terr[k];return v===v?v:land(k)};
+// 그래픽 칩이 읽는 꼴: 높이를 64 m 단위와 나머지로 나눠 반정밀도 두 칸에 적는다
+const pack=()=>{const a=new Uint16Array(N*N*2),f=new Float32Array(1),b=new Uint32Array(f.buffer),half=v=>{f[0]=v;const u=b[0],e=(u>>>23&255)-112;return e>0?(u>>>16&32768)|(e<<10)+((u&8388607)+4096>>>13):0};for(let k=0;k<N*N;k++){const v=at(k),c=Math.round(v/64)*64;a[k*2]=half(c);a[k*2+1]=half(v-c)}return a};
+const soil=new Promise(ok=>{const here=()=>setTimeout(()=>ok(pack()));try{const w=new Worker(URL.createObjectURL(new Blob([`const N=${N},W=${W},cs=${cs},sn=${sn},terr=new Float32Array(N*N).fill(NaN),h2=${h2},vn=${vn},fbm=${fbm},land=${land},at=${at},a=(${pack})();postMessage([terr,a],[terr.buffer,a.buffer])`])));w.onmessage=e=>{terr=e.data[0];ok(e.data[1]);w.terminate()};w.onerror=here}catch{here()}});
+return{N,W,cs,sn,at,soil}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,300..600&family=Orbit&display=swap">
+<link rel="preload" as="fetch" crossorigin href="img/angler.webp">
+<link rel="stylesheet" href="style.css"></head>
+<body data-view="scan">
+<a class="skip" href="#scan">탐지 화면으로 건너뛰기</a>
+<main>
+<section class="console" id="console" aria-labelledby="t">
+<canvas id="sea" role="img" aria-label="음파 탐지 배경. 잠수정을 중심으로 협곡 지형과 주변 신호의 방위, 거리를 보여 줍니다."></canvas>
+<header class="top"><h1 id="t">ABYSS</h1><p>가온 해저협곡, 무인 잠수정 2호</p><p class="fict">모든 수치는 가상 관측값입니다</p>
+<button id="snd" type="button" aria-pressed="false">소리 켜기</button><a data-gallery href="../../">14개 스타일</a></header>
+
+<div class="depth" id="depth">
+<h2 class="vh">수심</h2>
+<p class="big"><output id="z" for="zr">940</output><span>m</span></p><p id="zone" class="zone"></p>
+<div class="prof"><svg id="prof" aria-hidden="true"></svg><input id="zr" type="range" min="0" max="3800" step="10" value="940" aria-label="수심, 미터" aria-orientation="vertical"></div>
+<dl class="vals"><div class="k-t"><dt>수온</dt><dd id="vt"></dd></div><div class="k-p"><dt>압력</dt><dd id="vp"></dd></div><div class="k-l"><dt>남은 햇빛</dt><dd id="vl"></dd></div><div class="k-c"><dt>음속</dt><dd id="vc"></dd></div></dl>
+</div>
+
+<div class="scan" id="scan"><h2 class="vh">음파 탐지</h2>
+<div class="mz"><p><b id="mz">940</b> m</p><button type="button" data-dz="-100" aria-label="−100, 수심 100미터 올라가기">−100</button><button type="button" data-dz="100" aria-label="+100, 수심 100미터 내려가기">+100</button></div>
+<div class="scope" id="scope"><canvas id="sweep" aria-hidden="true"></canvas><svg id="ring" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg><i id="probe" aria-hidden="true"></i><div id="hits" role="group" aria-label="잡힌 신호"></div></div>
+<p class="c tl"><span>잡힌 신호</span><b id="near"></b></p>
+<p class="c tr"><span>기록한 신호</span><b id="done"></b></p>
+<fieldset class="c bl"><legend>탐지 거리</legend><label><input type="radio" name="rg" value="600"><span>600 m</span></label><label><input type="radio" name="rg" value="1200" checked><span>1,200 m</span></label></fieldset>
+<p class="c br"><span>음파 왕복</span><b id="rtt"></b></p>
+<figure class="strip"><canvas id="pano" role="img" aria-label="방위 전개도. 탐지 화면을 북쪽부터 한 바퀴 펼쳐 협곡 벽까지의 거리를 보여 줍니다."></canvas><figcaption><span>북</span><span>동</span><span>남</span><span>서</span><span>북</span></figcaption></figure>
+</div>
+
+<div class="cam" id="cam"><h2 class="vh">탐사 카메라</h2>
+<div class="eye"><canvas id="eye" role="img" aria-label="탐사 카메라 화면"></canvas><svg id="iris" viewBox="-200 -200 400 400" aria-hidden="true"></svg><p id="eyemsg"></p></div>
+<div class="sig"><strong id="sname"></strong><dl id="sinfo"></dl></div>
+<fieldset class="lamp"><legend>조명</legend><label><input type="radio" name="lm" value="0" checked><span>백색</span></label><label><input type="radio" name="lm" value="1"><span>청색</span></label><label><input type="radio" name="lm" value="2"><span>끄기</span></label></fieldset>
+<label class="zm">확대<input id="zm" type="range" min="1" max="3" step=".1" value="1"><output id="zmo">1.0배</output></label>
+<form id="form" novalidate><fieldset class="cls"><legend>신호 분류</legend><div id="cls"></div></fieldset>
+<p id="msg" role="status"></p>
+<div class="act"><button class="go" type="submit">기록하기</button><button id="next" type="button">다음 신호</button></div></form>
+</div>
+</section>
+
+<section class="calc" id="calc" aria-labelledby="ch">
+<h2 id="ch">수심 <span id="cz"></span> m에서<br>공기 1 L는 <em id="cv"></em></h2>
+<div class="stops" role="group" aria-label="수심 바로 가기"><button type="button" data-z="0">수면</button><button type="button" data-z="200">200 m</button><button type="button" data-z="1000">1,000 m</button><button type="button" data-z="2400">2,400 m</button><button type="button" data-z="3800">3,800 m</button></div>
+<svg id="bub" viewBox="0 0 640 640" role="img" aria-label="수면의 공기 1리터와 현재 수심에서 압축된 공기 부피 비교"></svg>
+<div class="how">
+<article><h3>햇빛</h3><svg id="lad" viewBox="0 0 720 96" aria-hidden="true"></svg><p id="ltx"></p></article>
+<article><h3>음속</h3><svg id="spd" viewBox="0 0 720 136" aria-hidden="true"></svg><p id="stx"></p></article>
+<details><summary>계산 기준 보기</summary><p>압력은 바닷물 밀도 1,025 kg/m³에 수심에 따른 물의 압축을 반영해 계산합니다. 공기 부피는 보일 법칙만 적용하고 수온 변화는 제외했습니다.</p><p>햇빛은 맑은 바다의 청색광 감쇠 계수 0.023/m를, 음속은 매켄지 식에 염분 34.5를 적용한 값입니다. 수온은 북태평양 중위도의 수심별 분포를 따릅니다.</p></details>
+</div></section>
+
+<section class="log" id="log" aria-labelledby="lh">
+<div class="lhead"><h2 id="lh">관측 기록</h2><p>협곡의 가장 깊은 곳을 이은 단면입니다. 표시를 누르면 해당 기록으로 바로 이동합니다.</p></div>
+<div class="cut"><svg id="cut" preserveAspectRatio="none" aria-hidden="true"></svg><div id="dots" role="group" aria-label="단면 위 기록"></div></div>
+<div class="bar"><fieldset class="flt"><legend class="vh">분류별 보기</legend><div id="flt"></div></fieldset>
+<label class="only"><input type="checkbox" id="only"> 확인 필요만 보기</label>
+<label class="srt">정렬 <select id="srt"><option value="t,-1">최근 기록순</option><option value="z,1">얕은 수심순</option><option value="z,-1">깊은 수심순</option><option value="r,1">가까운 거리순</option></select></label>
+<button id="csv" type="button">CSV 저장</button></div>
+<table><caption class="vh">관측 기록 표</caption><thead><tr><th data-k="t"><button type="button">시각</button></th><th data-k="id"><button type="button">신호</button></th><th data-k="z"><button type="button">수심</button></th><th data-k="b"><button type="button">방위</button></th><th data-k="r"><button type="button">거리</button></th><th data-k="cls"><button type="button">분류</button></th><th data-k="ok"><button type="button">상태</button></th><th><span class="vh">지우기</span></th></tr></thead><tbody id="rows"></tbody></table>
+<p id="cnt" role="status"></p><button id="undo" type="button" hidden>지운 기록 되돌리기</button>
+</section>
+</main>
+<footer><strong>ABYSS</strong><p>협곡 지형과 탐지 신호는 모의 관측용 가상 데이터이며, 분류 기록은 이 브라우저에만 저장됩니다.</p><a href="#console" id="up">콘솔로 돌아가기</a></footer>
+<nav class="tabs" aria-label="화면 바꾸기"><button type="button" data-v="scan" aria-current="true">탐지</button><button type="button" data-v="depth">수심</button><button type="button" data-v="cam">카메라</button><button type="button" data-v="log">기록</button></nav>
+<script type="module" src="main.js"></script></body></html>

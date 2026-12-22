@@ -1,0 +1,16 @@
+[
+{"slug":"swiss","style":"스위스 타이포그래피","brand":"Raster","what":"전시 프로그램을 고르고 관람을 예약한다"},
+{"slug":"minimal","style":"미니멀 럭셔리","brand":"Ondo","what":"조명을 고르고 장바구니에 담는다"},
+{"slug":"editorial","style":"에디토리얼","brand":"사이","what":"갯벌 특집을 끝까지 읽는다"},
+{"slug":"saas","style":"다크 그라디언트","brand":"Relay","what":"장애 대응 데모를 직접 돌려 본다"},
+{"slug":"bento","style":"벤토 그리드","brand":"하루","what":"타일을 옮겨 내 하루를 짠다"},
+{"slug":"glass","style":"글래스모피즘","brand":"Cumulus","what":"시간을 밀어 하늘을 바꾼다"},
+{"slug":"brutal","style":"네오브루탈리즘","brand":"난리책방","what":"헌책을 사고 내 책 값을 매긴다"},
+{"slug":"clay","style":"클레이 3D","brand":"몽글","what":"동물 친구들과 숫자를 센다"},
+{"slug":"skeuo","style":"스큐어모픽","brand":"TAPE-4","what":"비트를 찍어 소리를 낸다"},
+{"slug":"y2k","style":"Y2K 크롬","brand":"CHROMA","what":"액체 금속을 만지며 음반을 듣는다"},
+{"slug":"organic","style":"바이오필릭","brand":"숲결","what":"계절을 넘기고 방문을 예약한다"},
+{"slug":"hud","style":"SF HUD","brand":"ABYSS","what":"심해 신호를 찾아 기록한다"},
+{"slug":"maxi","style":"맥시멀리즘 콜라주","brand":"왁자","what":"축제 하루 일정을 붙여 만든다"},
+{"slug":"immersive","style":"몰입형 3D","brand":"Helio","what":"스크롤로 태양계를 지난다"}
+]

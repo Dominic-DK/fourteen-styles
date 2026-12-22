@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cumulus 날씨</title><meta name="description" content="시간대를 옮기면 하늘이 바뀌는 날씨 앱. 여섯 도시의 기온과 비, 바람, 자외선을 한눈에 살핍니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232f78b7'/%3E%3Cpath fill='%23fff' d='M9 23a5 5 0 0 1 0-10 7 7 0 0 1 13-1 5.500 5.500 0 0 1 1 11z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700&family=Sora:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<canvas id="sky" role="img" aria-label="선택한 도시와 시각의 하늘"></canvas>
+<header class="top" data-g="28"><a class="mark" href="#main">Cumulus</a>
+<fieldset class="cities"><legend class="vh">도시</legend><div id="cities"></div></fieldset>
+<fieldset class="unit"><legend class="vh">기온 단위</legend><label><input type="radio" name="u" value="c" checked><span>°C</span></label><label><input type="radio" name="u" value="f"><span>°F</span></label></fieldset>
+<a class="back" data-gallery href="../../">14개 스타일</a></header>
+<main id="main">
+<section class="now" aria-labelledby="place">
+<div id="digits" aria-hidden="true"></div>
+<div class="sum" data-g="34"><h1 id="place">서울</h1><p id="cond"></p><p id="feel"></p><p id="tip"></p></div>
+<div class="wind" data-g="999"><canvas id="flowc" aria-hidden="true"></canvas><svg viewBox="0 0 260 260" aria-hidden="true"><g id="rose"></g><g id="needle"><path d="M130 42l10 22-10-6-10 6z" fill="currentColor"/></g></svg><h2>바람</h2><p id="wv"></p><p id="wd"></p><button type="button" id="wu"></button></div>
+<div class="uv" data-g="999"><div class="fill" id="uvf"></div><div class="uvx"><h2>자외선</h2><p id="uvv"></p><p id="uvt"></p></div></div>
+<div class="day" data-g="38"><div class="bar"><h2 id="dlabel"></h2><p id="sunline"></p><div class="acts"><button type="button" id="play" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="p1" d="M5 3l12 7-12 7z"/><path class="p2" d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg><span>하루 재생</span></button><button type="button" id="nowb">현재 시각</button></div></div>
+<div class="chart" id="chart"><svg id="plot" aria-hidden="true"></svg><div class="knob" id="knob" data-g="999,1"><b id="kt"></b><i id="dot"></i></div><input id="time" type="range" min="0" max="23.75" step="0.25" aria-label="하루 시각"></div></div>
+</section>
+
+<section class="week" aria-labelledby="wt"><div class="wh" data-g="30"><h2 id="wt">이번 주</h2><p id="ws"></p></div><div id="days" role="group" aria-label="날짜 선택"></div></section>
+
+<section class="plan" data-g="44" aria-labelledby="pt"><h2 id="pt">언제 나갈까요</h2>
+<fieldset class="what"><legend class="vh">할 일</legend><label><input type="radio" name="a" value="walk" checked><span>산책</span></label><label><input type="radio" name="a" value="run"><span>달리기</span></label><label><input type="radio" name="a" value="wash"><span>빨래 널기</span></label><label><input type="radio" name="a" value="star"><span>별 보기</span></label></fieldset>
+<div class="ans" aria-live="polite"><p id="best"></p><p id="why"></p></div>
+<div class="hours" id="hours" aria-hidden="true"></div>
+<button type="button" id="see">그 시각 하늘 보기</button></section>
+</main>
+<footer data-g="30"><strong>Cumulus</strong><p>가상의 브랜드입니다. 날씨는 견본 데이터이고, 해 뜨고 지는 시각은 도시의 위도와 경도, 날짜로 계산했습니다.</p><a href="../../">다른 스타일 보기</a></footer>
+<p id="say" class="vh" role="status"></p>
+<script type="module" src="main.js"></script></body></html>

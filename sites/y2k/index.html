@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko" data-rec="0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHROMA 전자음악 음반사</title><meta name="description" content="서울 문래동 전자음악 음반사 CHROMA. 싱글 넉 장을 듣고 겨울 공연 자리를 맡을 수 있습니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2315131f' d='M16 0c1.5 11 5 14.5 16 16-11 1.5-14.5 5-16 16-1.5-11-5-14.5-16-16 11-1.5 14.5-5 16-16z'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23c6f135'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gugi&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip" href="#records">음반으로 건너뛰기</a>
+<svg class="defs" aria-hidden="true" width="0" height="0"><defs>
+<filter id="chrome" x="-4%" y="-12%" width="108%" height="124%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="b"/>
+<feDiffuseLighting in="b" surfaceScale="11" diffuseConstant="1.150" lighting-color="#fff" result="l"><feDistantLight azimuth="262" elevation="38"/></feDiffuseLighting>
+<feComponentTransfer in="l" result="c"><feFuncR type="table" tableValues=".08 .16 .74 .95 .34 .10 .62 .93 1 .86 1"/><feFuncG type="table" tableValues=".07 .16 .72 .97 .32 .09 .68 .92 1 .90 1"/><feFuncB type="table" tableValues=".14 .30 .90 1 .50 .20 .86 .98 1 1 1"/></feComponentTransfer>
+<feComposite in="c" in2="SourceAlpha" operator="in" result="m"/>
+<feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feFlood flood-color="#1b1830"/><feComposite in2="d" operator="in" result="o"/>
+<feMerge><feMergeNode in="o"/><feMergeNode in="m"/></feMerge></filter>
+<filter id="chrome-l" x="-4%" y="-12%" width="108%" height="124%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/>
+<feDiffuseLighting in="b" surfaceScale="17" diffuseConstant="1.150" lighting-color="#fff" result="l"><feDistantLight azimuth="262" elevation="38"/></feDiffuseLighting>
+<feComponentTransfer in="l" result="c"><feFuncR type="table" tableValues=".08 .16 .74 .95 .34 .10 .62 .93 1 .86 1"/><feFuncG type="table" tableValues=".07 .16 .72 .97 .32 .09 .68 .92 1 .90 1"/><feFuncB type="table" tableValues=".14 .30 .90 1 .50 .20 .86 .98 1 1 1"/></feComponentTransfer>
+<feComposite in="c" in2="SourceAlpha" operator="in" result="m"/>
+<feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/><feFlood flood-color="#1b1830"/><feComposite in2="d" operator="in" result="o"/>
+<feMerge><feMergeNode in="o"/><feMergeNode in="m"/></feMerge></filter>
+<linearGradient id="cg" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#b9bcdc"/><stop offset=".49" stop-color="#f4f5ff"/><stop offset=".52" stop-color="#26223c"/><stop offset=".7" stop-color="#8d8fb4"/><stop offset="1" stop-color="#f6f7ff"/></linearGradient>
+</defs></svg>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="t">
+<canvas id="metal" tabindex="0" role="img" aria-label="CHROMA 글자 모양으로 흐르는 액체 금속. 화살표 키로 방울을 옮기고 스페이스 키로 흩뜨립니다."></canvas>
+<header class="top"><nav aria-label="주 메뉴"><a href="#records">음반</a><a href="#disc">듣기</a><a href="#shows">공연</a><a href="#news">소식</a></nav><a class="back" data-gallery href="../../">14개 스타일</a></header>
+<h1 id="t"><span class="vh">CHROMA</span><svg class="word" aria-hidden="true"></svg></h1>
+<div class="intro"><p>서울 문래동에서 전자음악 싱글을 냅니다. 지금까지 넉 장 나왔고, 전부 여기서 들을 수 있습니다.</p><button type="button" class="pill" id="splash">금속 흩뜨리기</button></div>
+<section class="win player" id="player" aria-label="플레이어" data-state="stop" data-level="0">
+<div class="bar"><button type="button" id="grip" aria-describedby="griphelp">플레이어</button><button type="button" id="fold" aria-expanded="true" aria-controls="pbody">접기</button></div><span class="vh" id="griphelp">끌거나 화살표 키로 창을 옮깁니다.</span>
+<div class="pmain"><button type="button" id="play" class="gel" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l13-7.500z"/><path class="i-stop" d="M6 5h4.500v14H6zM13.5 5H18v14h-4.500z"/></svg></button>
+<div class="lcd"><p id="ptitle"></p><p id="partist"></p><canvas id="spec" width="440" height="68" aria-hidden="true"></canvas><p class="time"><span id="pnow">0:00</span><span id="plen"></span></p></div></div>
+<div id="pbody"><label class="vh" for="seek">재생 위치</label><input type="range" id="seek" min="0" max="1000" value="0">
+<div class="ctl"><button type="button" id="prev">이전 곡</button><button type="button" id="next">다음 곡</button><label>소리<input type="range" id="vol" min="0" max="100" value="75"></label></div></div>
+</section></section>
+
+<section id="records" class="records" aria-labelledby="rt"><div class="rhead"><h2 id="rt" class="chrome">싱글 넉 장</h2><p>음반마다 원곡과 밤 버전을 함께 실었습니다. 밤 버전은 드럼을 빼고 빠르기를 늦췄습니다.</p></div><div id="rack"></div></section>
+
+<section id="disc" class="disc" aria-labelledby="dt"><div id="cd" role="slider" tabindex="0" aria-label="음반을 돌려 재생 위치 바꾸기" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="foil"></div><svg class="print" viewBox="0 0 600 600" aria-hidden="true"><defs><path id="ring" d="M300 300m-194 0a194 194 0 1 1 388 0a194 194 0 1 1-388 0"/></defs><text><textPath href="#ring" id="ringtxt"></textPath></text><path d="M300 34c2 16 7 21 23 23-16 2-21 7-23 23-2-16-7-21-23-23 16-2 21-7 23-23z"/></svg><div class="hub"></div></div>
+<div class="liner"><h2 id="dt" class="chrome"></h2><div class="spin"><button type="button" id="cplay" class="gel" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l13-7.500z"/><path class="i-stop" d="M6 5h4.500v14H6zM13.5 5H18v14h-4.500z"/></svg></button><span id="ctime"></span></div><p id="dnote"></p><dl id="dmeta"></dl><fieldset class="ver"><legend>버전</legend><label><input type="radio" name="ver" value="0" checked><span>원곡</span></label><label><input type="radio" name="ver" value="1"><span>밤 버전</span></label></fieldset><p class="tip">음반을 누르면 재생하거나 멈추고, 잡고 돌리면 곡을 앞뒤로 감습니다.</p></div></section>
+
+<section id="shows" class="shows" aria-labelledby="st"><div class="shead"><h2 id="st" class="chrome">겨울 공연</h2>
+<div class="win mine"><div class="bar"><span>내 자리</span></div><div id="mine" aria-live="polite"></div></div></div>
+<ol id="gigs"></ol></section>
+
+<section id="news" class="news" aria-labelledby="nt"><div class="nbody"><h2 id="nt" class="chrome">새 음반과<br>공연 소식</h2>
+<div class="win letter"><div class="bar"><span>소식 신청</span></div><div id="signed" tabindex="-1" hidden></div>
+<form id="form" novalidate><p>음반이 나오는 날과 예매가 열리는 날에만 메일을 보냅니다.</p>
+<label for="mail">이메일</label><input id="mail" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="e1"><p class="err" id="e1" role="alert"></p>
+<fieldset aria-describedby="e2"><legend>받을 소식</legend><label><input type="checkbox" name="k" value="새 음반" checked>새 음반</label><label><input type="checkbox" name="k" value="공연 예매">공연 예매</label></fieldset><p class="err" id="e2" role="alert"></p>
+<button type="submit" class="gelbar">소식 받기</button></form></div></div>
+<footer><p>CHROMA 레코드<br>서울 영등포구 문래동 철공소 골목</p><p>가상의 브랜드입니다. 맡은 자리와 신청 내용은 이 브라우저에만 남습니다.</p><a href="#top">맨 위로</a></footer></section>
+</main>
+<div class="dock" id="dock" hidden><button type="button" id="dplay" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.500v15l13-7.500z"/><path class="i-stop" d="M6 5h4.500v14H6zM13.5 5H18v14h-4.500z"/></svg></button><span id="dname"></span><span id="dtime"></span></div>
+<script type="module" async src="main.js"></script><script type="module">import{begin}from"./main.js";begin()</script></body></html>

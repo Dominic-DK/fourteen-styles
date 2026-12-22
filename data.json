@@ -1,0 +1,146 @@
+{
+ "sources": [
+  [
+   "daisyUI",
+   "https://trends.daisyui.com/ui-design-trends-2026/"
+  ],
+  [
+   "Line25",
+   "https://line25.com/articles/web-design-trends-2026/"
+  ],
+  [
+   "DesignRush",
+   "https://www.designrush.com/agency/website-design-development/trends/web-design-trends"
+  ],
+  [
+   "Figma",
+   "https://www.figma.com/resource-library/web-design-trends/"
+  ],
+  [
+   "Bubble",
+   "https://bubble.io/blog/web-design-trends/"
+  ],
+  [
+   "Clay",
+   "https://clay.global/blog/web-design-guide/web-design-trends"
+  ],
+  [
+   "TheEDigital",
+   "https://www.theedigital.com/blog/web-design-trends"
+  ],
+  [
+   "ThePlusAddons",
+   "https://theplusaddons.com/blog/web-design-trends-2026/"
+  ],
+  [
+   "LiquidWeb",
+   "https://www.liquidweb.com/blog/website-aesthetics/"
+  ],
+  [
+   "DEV",
+   "https://dev.to/homayounmmdy/modern-web-design-styles-every-frontend-developer-must-know-2025-guide-1ijl"
+  ]
+ ],
+ "hits": {
+  "swiss": "1101011010",
+  "minimal": "0000011001",
+  "editorial": "1000000000",
+  "saas": "0111011000",
+  "bento": "0110101100",
+  "glass": "1110001111",
+  "brutal": "1111100111",
+  "clay": "1100000101",
+  "skeuo": "1011000001",
+  "y2k": "1010000100",
+  "organic": "1000101000",
+  "hud": "0000000000",
+  "maxi": "0001010000",
+  "immersive": "0111011010"
+ },
+ "titles": {
+  "swiss": {
+   "daisyUI": "Type-First Design",
+   "Line25": "Oversized Typography",
+   "Figma": "Bold typography",
+   "Clay": "Bold Typography",
+   "TheEDigital": "Expressive Typography",
+   "LiquidWeb": "Typographic Hero Images"
+  },
+  "minimal": {
+   "Clay": "Minimalism",
+   "TheEDigital": "Expressive Minimalism",
+   "DEV": "Minimalist UI"
+  },
+  "editorial": {
+   "daisyUI": "Editorial Design"
+  },
+  "saas": {
+   "Line25": "Dark Mode",
+   "DesignRush": "Dark Mode",
+   "Figma": "Dark mode",
+   "Clay": "Dark Mode",
+   "TheEDigital": "Dark Mode, Vibrant Gradients"
+  },
+  "bento": {
+   "Line25": "Bento Grid",
+   "DesignRush": "Bento Grid",
+   "Bubble": "Bento grids",
+   "TheEDigital": "Bento Grid",
+   "ThePlusAddons": "Bento Grids"
+  },
+  "glass": {
+   "daisyUI": "Glassmorphism",
+   "Line25": "Glassmorphism 2.0",
+   "DesignRush": "Glassmorphism",
+   "TheEDigital": "Glassmorphism",
+   "ThePlusAddons": "Glassmorphism",
+   "LiquidWeb": "Glassmorphism",
+   "DEV": "Glassmorphism"
+  },
+  "brutal": {
+   "daisyUI": "Neubrutalism",
+   "Line25": "Brutalism",
+   "DesignRush": "Neobrutalism",
+   "Figma": "Neo-brutalism",
+   "Bubble": "Anti-grid brutalism",
+   "ThePlusAddons": "Neo-Brutalism",
+   "LiquidWeb": "Neo-Brutalism",
+   "DEV": "Neo-Brutalism"
+  },
+  "clay": {
+   "daisyUI": "Claymorphism",
+   "Line25": "Claymorphism",
+   "ThePlusAddons": "Claymorphism",
+   "DEV": "Claymorphism"
+  },
+  "skeuo": {
+   "daisyUI": "Skeuomorphism",
+   "DesignRush": "Neumorphism",
+   "Figma": "Neumorphism",
+   "DEV": "Neumorphism"
+  },
+  "y2k": {
+   "daisyUI": "Y2K, Chrome",
+   "DesignRush": "Y2K Nostalgia",
+   "ThePlusAddons": "Y2K"
+  },
+  "organic": {
+   "daisyUI": "Biophilic Design",
+   "Bubble": "Nature-inspired design",
+   "TheEDigital": "Organic Layouts"
+  },
+  "hud": {},
+  "maxi": {
+   "Figma": "Maximalism, Collage",
+   "Clay": "Maximalism"
+  },
+  "immersive": {
+   "Line25": "Immersive Storytelling",
+   "DesignRush": "3D & AR Websites",
+   "Figma": "3D and immersive",
+   "Clay": "Immersive 3D",
+   "TheEDigital": "3D & Immersive",
+   "LiquidWeb": "3D Illustrations"
+  }
+ }
+}

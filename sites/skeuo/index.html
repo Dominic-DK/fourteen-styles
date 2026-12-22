@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAPE-4 카세트 리듬 머신</title><meta name="description" content="카세트를 넣고 열여섯 칸을 눌러 리듬을 만드세요. 연주는 WAV 파일로 저장하고 리듬은 주소로 공유할 수 있습니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23c9cdca'/%3E%3Ccircle cx='8' cy='8' r='5' fill='%23202422'/%3E%3Cpath d='M8 3v5' stroke='%23ff5a36' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/desk.webp"><link rel="preload" as="image" href="img/paint.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip" href="#steps">리듬 칸으로 건너뛰기</a>
+<svg class="defs" width="0" height="0" aria-hidden="true"><defs>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".22" stop-color="#fff" stop-opacity=".1"/><stop offset=".6" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>
+<radialGradient id="pk"><stop offset="0" stop-color="#3a2219"/><stop offset=".7" stop-color="#4a2c20"/><stop offset="1" stop-color="#2a1812"/></radialGradient>
+<linearGradient id="hb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9bebb"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f8f7"/><stop offset=".5" stop-color="#9aa09d"/><stop offset="1" stop-color="#4c524f"/></linearGradient>
+<linearGradient id="lb" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#fdfefc"/><stop offset="1" stop-color="#dfe3de"/></linearGradient>
+</defs></svg>
+<div class="desk"><div class="light" aria-hidden="true"></div>
+<main>
+<div class="bench" id="bench">
+<header class="top">
+<div class="lamp" aria-hidden="true"><i></i></div>
+<svg class="cord" viewBox="0 0 1440 100" aria-hidden="true"><g fill="none" stroke-linecap="round"><path class="cs" d="M150 40C230 78 270 52 338 50M424 50C560 48 590 6 640-20"/><path d="M150 32C230 70 270 44 338 42M424 42C560 40 590-2 640-28" stroke="#c8351c" stroke-width="8"/><path d="M150 30C230 68 270 42 338 40M424 40C560 38 590-4 640-30" stroke="#ff8a6a" stroke-width="2" opacity=".7"/>
+<path class="cs" d="M1010 110C1008 70 1060 60 1064-20"/><path d="M1002 110C1000 62 1052 50 1056-20" stroke="#15181a" stroke-width="11"/><path d="M999 110C997 60 1049 48 1053-20" stroke="#5b6266" stroke-width="2"/></g></svg>
+<button class="inline" id="lamp" type="button" aria-pressed="true"><span>조명</span><i></i></button>
+<a class="dymo" data-gallery href="../../">14개 스타일</a></header>
+
+<section class="machine" id="machine" aria-label="TAPE-4 리듬 머신"><div class="body" aria-hidden="true"><i class="sc a"></i><i class="sc b"></i><i class="sc c"></i><i class="sc d"></i></div>
+<div class="plate"><h1>TAPE-4</h1><p>4트랙 16칸 리듬 머신</p><span class="rec"><i id="recled"></i>녹음</span></div>
+<div class="deck" id="deck"><div class="well"><div class="slot" id="slot"></div><div class="door" aria-hidden="true"></div></div></div>
+<div class="meters" id="meters" role="img" aria-label="좌우 음량을 가리키는 바늘 계기"></div>
+<div class="lcd" id="lcd"><div class="lcdin"><p id="lname"></p><p class="big"><span id="lkey"></span><b id="lval"></b></p><canvas id="ldots" width="352" height="56" aria-hidden="true"></canvas><p id="lmsg" role="status"></p></div></div>
+<div class="knobs" id="knobs"></div>
+<div class="trans" id="trans" role="group" aria-label="테이프 조작"><button type="button" id="rew"><svg viewBox="0 0 24 24"><path d="M12 5v14L3 12zM21 5v14l-9-7z"/></svg>처음</button><button type="button" id="play" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>재생</button><button type="button" id="stop"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/></svg>정지</button><button type="button" id="rec" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/></svg>녹음</button></div>
+<div class="func" role="group" aria-label="패턴 조작"><button type="button" id="acc" aria-pressed="false">강세</button><button type="button" id="clr">지우기</button><button type="button" id="orig">처음대로</button><button type="button" id="share">주소 복사</button><button type="button" id="save">WAV 저장</button></div>
+<div class="tabs" id="tabs" role="group" aria-label="트랙 선택"></div>
+<div class="tray" id="steps" tabindex="-1"></div>
+</section>
+<section class="shelf" id="shelf" aria-label="카세트"></section>
+</div>
+
+<section class="paper" id="manual" aria-labelledby="mt">
+<div class="intro"><svg viewBox="0 0 800 800" aria-hidden="true"><circle cx="400" cy="400" r="372" stroke-width="3"/><circle cx="400" cy="400" r="350" stroke-width="16"/><circle cx="400" cy="400" r="318" stroke-width="3"/><circle cx="400" cy="400" r="302" stroke-width="3"/><circle cx="400" cy="400" r="286" stroke-width="3"/><circle cx="400" cy="400" r="270" stroke-width="3"/><circle cx="400" cy="400" r="254" stroke-width="3"/><circle cx="400" cy="400" r="238" stroke-width="3"/><circle cx="400" cy="400" r="222" stroke-width="3"/><circle cx="400" cy="400" r="206" stroke-width="3"/><circle cx="400" cy="400" r="150" stroke-width="56"/><path d="M400 306V340" stroke-width="22" transform="rotate(0 400 400)"/><path d="M400 306V340" stroke-width="22" transform="rotate(60 400 400)"/><path d="M400 306V340" stroke-width="22" transform="rotate(120 400 400)"/><path d="M400 306V340" stroke-width="22" transform="rotate(180 400 400)"/><path d="M400 306V340" stroke-width="22" transform="rotate(240 400 400)"/><path d="M400 306V340" stroke-width="22" transform="rotate(300 400 400)"/></svg><h2 id="mt">사용 설명서</h2><p>카세트를 넣고 재생을 누르세요. 불이 켜진 칸에서 소리가 납니다. 왼쪽부터 열여섯 칸을 차례로 지나며 한 마디를 반복합니다.</p></div>
+<figure class="map"><svg viewBox="0 0 1120 722" aria-hidden="true" id="mapsvg"></svg><div id="pins"></div></figure>
+<ol class="parts" id="parts"></ol>
+<div class="beats"><h3>기본 리듬 넣어 보기</h3><p>넣기 단추를 누르면 그 트랙만 그림대로 바뀌고 나머지 트랙은 그대로 유지됩니다.</p><div id="recipes"></div></div>
+<div class="keys"><h3>키보드 단축키</h3><dl><div><dt><kbd>P</kbd></dt><dd>재생과 정지</dd></div><div><dt><kbd>R</kbd></dt><dd>녹음 시작과 정지</dd></div><div><dt><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd></dt><dd>킥, 스네어, 하이햇, 베이스 소리 내기</dd></div><div><dt><kbd>1</kbd>에서 <kbd>5</kbd></dt><dd>카세트 갈아 끼우기</dd></div><div><dt><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></dt><dd>칸 이동, 손잡이 값 조절</dd></div><div><dt><kbd>+</kbd><kbd>-</kbd></dt><dd>선택한 베이스 칸 음높이 조절</dd></div><div><dt><kbd>L</kbd></dt><dd>조명 켜고 끄기</dd></div></dl></div>
+<div class="trouble"><h3>이럴 때는</h3><dl><dt>소리가 나지 않습니다</dt><dd>음량 손잡이와 트랙 옆 스위치, 브라우저 탭의 음소거 상태를 차례로 확인하세요. 아이폰에서는 옆면 무음 스위치도 살펴보세요.</dd><dt>소리가 멀고 먹먹합니다</dt><dd>필터 손잡이가 낮게 돌아가 있을 수 있습니다. 오른쪽 끝으로 올리면 막혀 있던 고음이 열려 소리가 또렷해집니다.</dd><dt>고친 리듬을 되돌리고 싶습니다</dt><dd>처음대로를 누르면 지금 들어 있는 카세트만 원래 리듬으로 돌아갑니다.</dd></dl></div>
+</section>
+</main>
+<footer class="rating"><i class="sc a"></i><i class="sc b"></i><strong>TAPE-4</strong><p>가상의 브랜드가 만든 악기입니다. 소리는 모두 브라우저가 바로 만들고, 리듬은 이 기기에만 저장됩니다.</p><a href="#machine">리듬 머신으로 돌아가기</a></footer>
+</div>
+<script type="module" src="main.js"></script></body></html>

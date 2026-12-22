@@ -1,0 +1,21 @@
+{
+  "name": "fourteen-styles",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "start": "node tools/serve.mjs 4173",
+    "verify": "node tools/verify.mjs all"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.1"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "private": true,
+  "type": "module"
+}

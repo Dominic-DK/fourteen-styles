@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>숲결 유리온실 식물원</title><meta name="description" content="계절마다 달라지는 유리온실 풍경과 이달의 식물을 살펴보고 방문을 예약하세요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%2306382b'/%3E%3Cpath fill='%23c9ec5b' d='M16 4c8 7 8 17 0 24C8 21 8 11 16 4z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<main id="main">
+<section class="hero" aria-labelledby="t">
+<img id="still" alt="" width="1840" height="1060">
+<canvas id="gl" role="img" aria-label="유리온실 안쪽 풍경"></canvas><div id="drift" aria-hidden="true"></div>
+<header class="top"><a class="mark" href="#main">숲결</a>
+<nav aria-label="주 메뉴"><a href="#plants">식물 도감</a><a href="#calendar">개화 달력</a><a href="#map">온실 지도</a><a href="#visit">방문 예약</a></nav>
+<a class="back" data-gallery href="../../">14개 스타일</a></header>
+<div class="dial"><input id="month" type="range" min="0" max="11" step="1" aria-label="달을 골라 온실의 계절 바꾸기"><svg id="hill" aria-hidden="true"></svg></div>
+<div class="say"><h1 id="t">유리온실의 <span id="mon">12월</span></h1><p id="line" role="status"></p>
+<p class="act"><a class="btn" href="#visit">방문 예약</a><a class="txt" href="#plants">이달의 식물 보기</a></p></div>
+</section>
+
+<section id="plants" class="plants hillup" aria-labelledby="h-p">
+<div class="intro"><h2 id="h-p">이달의 식물 도감</h2><p>이달에 제철을 맞은 식물만 색을 칠했습니다. 하나를 고르면 집에서 돌보는 법이 나옵니다.</p></div>
+<div id="care" class="care" aria-live="polite"></div>
+<div id="frieze" class="frieze" role="group" aria-label="식물 고르기"></div>
+</section>
+
+<section id="calendar" class="cal hillup" aria-labelledby="h-c">
+<div class="calhead"><h2 id="h-c">피고 물드는 계절</h2><p id="now" role="status"></p></div>
+<div id="bloom" class="bloom"></div>
+</section>
+
+<section id="map" class="map hillup" aria-labelledby="h-m">
+<div class="maphead"><h2 id="h-m">걷고 싶은 곳을 이으세요</h2></div>
+<div class="yard"><div class="plan"><svg id="plan" role="img" aria-label="온실 평면도. 입구에서 출구까지 고른 구역을 잇는 산책길"></svg><div id="pins"></div></div>
+<div class="zone" aria-live="polite"><div class="win"><img id="zimg" width="840" height="1050" alt=""></div><div id="ztext"></div></div></div>
+<p class="walk"><span id="walk" role="status"></span><a class="txt" href="#visit">이 길로 예약하기</a></p>
+</section>
+
+<section id="visit" class="visit hillup" aria-labelledby="h-v">
+<h2 id="h-v">언제 오시겠어요</h2>
+<form id="form" novalidate>
+<div class="see"><div id="see"></div><p id="mnote"></p></div>
+<div class="month"><div class="mhead"><button type="button" id="prev" aria-label="이전 달">←</button><strong id="mname" aria-live="polite"></strong><button type="button" id="next" aria-label="다음 달">→</button></div>
+<div class="wd" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+<fieldset><legend class="vh">날짜</legend><div id="days"></div></fieldset></div>
+<div class="rest"><fieldset><legend>입장 시각</legend><div id="slots"></div></fieldset>
+<div class="ppl"><div role="group" aria-label="어른 인원"><span>어른 <small>9,000원</small></span><span class="step"><button type="button" data-k="a" data-d="-1" aria-label="어른 한 명 줄이기">−</button><output id="na">2</output><button type="button" data-k="a" data-d="1" aria-label="어른 한 명 늘리기">+</button></span></div>
+<div role="group" aria-label="어린이와 청소년 인원"><span>어린이·청소년 <small>5,000원</small></span><span class="step"><button type="button" data-k="c" data-d="-1" aria-label="어린이·청소년 한 명 줄이기">−</button><output id="nc">0</output><button type="button" data-k="c" data-d="1" aria-label="어린이·청소년 한 명 늘리기">+</button></span></div></div>
+<label class="name">예약자 이름<input id="name" autocomplete="name" maxlength="20" aria-describedby="err"></label>
+<p id="err" role="alert"></p>
+<button class="go" type="submit"><span id="sum"></span><span>예약하기</span></button></div></form>
+<div id="ticket" tabindex="-1"></div>
+</section>
+</main>
+<footer><div class="roof"><img id="roof" alt="" width="1840" height="1060"></div>
+<div class="foot"><strong>숲결</strong><p>경기도 가평군 북면 숲결길 12<br>가평역에서 33번 버스, 유리온실 앞 하차</p><p>화요일부터 일요일, 10:00에서 18:00<br>월요일은 식물도 쉽니다</p><p>가상의 식물원입니다.<br>예약과 물 준 기록은 이 브라우저에만 저장됩니다.</p><a class="txt" href="../../">14개 스타일 모두 보기</a></div></footer>
+<script type="module" src="main.js"></script></body></html>
